@@ -1,2 +1,194 @@
-# ghostcode-releases
-Instaladores e atualizações do GhostCode Desktop (o código-fonte fica em outro repositório)
+<p align="center">
+  <img src="docs/banner.svg" alt="GhostCode Desktop: agente de código para modelos locais e na nuvem" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/k19x/ghostcode-releases/releases"><img alt="Versão" src="https://img.shields.io/github/v/release/k19x/ghostcode-releases?label=vers%C3%A3o&color=e5484d"></a>
+  <a href="https://github.com/k19x/ghostcode-releases/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/k19x/ghostcode-releases/total?label=downloads&color=374151"></a>
+  <img alt="Windows e Linux" src="https://img.shields.io/badge/plataforma-Windows%20%7C%20Linux-374151">
+  <img alt="Modelos locais e na nuvem" src="https://img.shields.io/badge/modelos-locais%20e%20na%20nuvem-8e6cf0">
+  <img alt="MCP" src="https://img.shields.io/badge/MCP-cliente%20%2B%20servidor-1c9aa8">
+  <img alt="Electron, React e Python" src="https://img.shields.io/badge/Electron%20%C2%B7%20React%20%C2%B7%20Python-2f9e44">
+</p>
+
+<p align="center">
+  O <b>GhostCode Desktop</b> é um agente de engenharia de software com interface própria. Ele lê, edita e
+  executa código no seu projeto, mostra cada passo enquanto trabalha e funciona com <b>modelos locais</b>
+  (llama.cpp, Ollama, LM Studio, vLLM) tão bem quanto com <b>APIs na nuvem</b>. O modo <b>Auto</b> escolhe
+  sozinho um modelo grátis que esteja respondendo.
+</p>
+
+<p align="center">
+  <a href="#download">Download</a> ·
+  <a href="#telas">Telas</a> ·
+  <a href="#funcionalidades">Funcionalidades</a> ·
+  <a href="#ferramentas-do-agente">Ferramentas</a> ·
+  <a href="#modelos-e-provedores">Modelos</a> ·
+  <a href="#atualizações">Atualizações</a>
+</p>
+
+---
+
+<p align="center">
+  <img src="docs/screenshots/chat.png" alt="O agente acha um bug de data, edita o arquivo, roda os testes e mostra o diff no painel de código" width="100%">
+  <br><sub>O agente acha o bug, edita o arquivo, roda os testes e mostra o diff no painel de código.</sub>
+</p>
+
+## Download
+
+Baixe o instalador na página de [**Releases**](https://github.com/k19x/ghostcode-releases/releases).
+
+| Sistema | Arquivo | Como instalar |
+|---|---|---|
+| **Windows 10/11** (64 bits) | `GhostCode-Desktop-Setup-<versão>.exe` | Execute o instalador e escolha a pasta |
+| **Linux** (Debian, Ubuntu e derivados) | `GhostCode-Desktop-<versão>-amd64.deb` | `sudo apt install ./GhostCode-Desktop-<versão>-amd64.deb` |
+| **Linux** (qualquer distribuição) | `GhostCode-Desktop-<versão>-x86_64.AppImage` | `chmod +x` no arquivo e execute |
+
+- **Tudo incluído.** O instalador traz o próprio Python e as dependências do agente: não é preciso instalar
+  nada antes.
+- **Windows SmartScreen.** O instalador ainda não é assinado digitalmente, então o Windows pode avisar na
+  primeira execução. Clique em **Mais informações → Executar assim mesmo**.
+- **Depois de instalado,** o app se atualiza sozinho (veja [Atualizações](#atualizações)).
+
+## Telas
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/modelos.png" alt="Seletor de modelos com busca, Auto e etiquetas de grátis, visão e contexto"></td>
+    <td width="50%"><img src="docs/screenshots/apis.png" alt="Configurações de APIs com o modo Auto e o teste de saúde dos modelos"></td>
+  </tr>
+  <tr>
+    <td><sub><b>Seletor de modelos.</b> Busca, modo Auto, modelos agrupados por API e etiquetas de grátis, visão e tamanho do contexto.</sub></td>
+    <td><sub><b>Várias APIs.</b> Custo no Auto por API, failover, modo Auto e o teste de saúde de cada modelo.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/mascotes.png" alt="Configurações gerais com o tema e os oito mascotes"></td>
+    <td><img src="docs/screenshots/chat-claro.png" alt="O app no tema claro com o mascote Root"></td>
+  </tr>
+  <tr>
+    <td><sub><b>Mascotes.</b> Oito fantasmas em pixel art. Cada um muda o nome, a cor de destaque e o ícone do app.</sub></td>
+    <td><sub><b>Tema claro, escuro ou do sistema.</b> Aqui com o mascote Root.</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/dividido.png" alt="Duas conversas lado a lado, cada uma com o próprio agente"></td>
+  </tr>
+  <tr>
+    <td colspan="2"><sub><b>Chat dividido.</b> Duas conversas lado a lado, cada uma com o próprio agente, histórico e modelo.</sub></td>
+  </tr>
+</table>
+
+## Funcionalidades
+
+### Agente
+
+- **Trabalha até terminar.** Lê, cria e edita arquivos, roda comandos (também em segundo plano), busca na web e
+  mantém uma lista de tarefas, num loop que só para quando a tarefa acaba.
+- **Mostra cada passo.** Cada ferramenta vira um card com a entrada, a saída e o tempo. Edições abrem o diff no
+  painel de código.
+- **Subagentes em paralelo.** A ferramenta `Task` delega partes da tarefa, inclusive para outro modelo salvo,
+  com escrita isolada por arquivo. Um painel acompanha cada subagente ao vivo.
+- **`@` no chat** chama uma API salva ou um papel definido em `agents/*.md`, e também menciona arquivos do projeto.
+- **Contexto sob controle.** Poda resultados antigos a 60% da janela e compacta a conversa a 80%, sem
+  interromper. O medidor no rodapé mostra quanto da janela está em uso.
+- **Voltar atrás.** `/rewind` (ou Esc Esc) volta a conversa e os arquivos para antes de um turno.
+
+### Interface
+
+- **Abas e chat dividido.** Várias conversas ao mesmo tempo, cada uma com agente, modelo e modo próprios.
+- **Painel de código** com editor Monaco, diff, visualização de Markdown, HTML, SVG, imagens e diagramas
+  Mermaid, e o botão ▶ para rodar o arquivo numa sandbox Docker.
+- **Terminal integrado** (embaixo ou ao lado do chat) e **`!comando`** no chat para rodar algo direto no shell
+  do projeto.
+- **Navegador integrado** que o próprio agente controla: navegar, clicar, digitar, ler a página, ver o console
+  e a rede e tirar prints.
+- **Fila de mensagens.** O que você escreve com o agente trabalhando entra na fila; **Ctrl+Enter** manda no
+  meio do turno.
+- **Anexos.** Arraste, cole ou escolha arquivos e imagens. Quando o modelo não lê imagens, outra API salva
+  descreve a imagem para ele.
+- **Sessões** salvas na barra lateral, com busca, além do explorador de arquivos e do painel do Git.
+- **Corretor ortográfico** em português, com sugestões no clique direito.
+
+### Modelos e APIs
+
+- **Várias APIs salvas**, cada uma com chave, modelo e custo. Troque pelo seletor do topo, que tem busca e
+  separa os modelos por provedor.
+- **Modo Auto.** Escolhe sozinho o modelo grátis mais capaz que está respondendo (NVIDIA, os `:free` do
+  OpenRouter e, por último, os servidores locais) e troca para o próximo se ele falhar, travar ou atingir o
+  limite de uso. Também dá para montar a sua própria lista.
+- **Subagentes num modelo leve.** No Auto, as tarefas paralelas usam um modelo grátis rápido e a conversa
+  fica com o mais capaz.
+- **Failover.** Se a API em uso cair, o pedido continua na próxima que responder, e o chat avisa.
+- **Erros claros.** "OpenRouter: o provedor Nvidia está fora do ar ou sobrecarregado (HTTP 502)" no lugar do
+  JSON cru da resposta.
+
+### Permissões e segurança
+
+- **Modos de permissão:** normal (pergunta antes de editar ou executar), aceitar edições, **auto** (regras
+  fixas mais um avaliador), plano (só investiga e propõe) e livre (para ambientes isolados).
+- **Regras `allow/ask/deny`**, hooks antes e depois de cada ferramenta e checkpoints para desfazer edições.
+- **Sandbox Docker** opcional para rodar código sem tocar no seu sistema.
+- **Servidor local protegido.** O backend só aceita o app e a extensão pareada, com token, e o app instalado
+  roda com Content Security Policy.
+
+### Personalização e integrações
+
+- **Mascotes animados.** Oito fantasmas em pixel art que se mexem do seu jeito e **reagem** quando o agente
+  conclui, erra ou pede permissão. Cada um muda o nome do app ("RootCode", "ShellCode"…), a cor de destaque e o
+  ícone na barra de tarefas.
+- **Tema** escuro, claro ou do sistema.
+- **MCP:** usa servidores MCP externos (inclusive o Playwright) e também funciona como servidor MCP para outros
+  agentes.
+- **Comandos personalizados e skills** (`/criar-skill`, `/importar-skills`), em `~/.ghostcode/` ou na pasta
+  do projeto.
+- **Extensão do Chrome** pareada, para o agente usar o seu navegador.
+
+## Ferramentas do agente
+
+| Ferramenta | O que faz | Pede permissão |
+|---|---|:---:|
+| `Read` | Lê arquivos com números de linha; imagens o modelo vê e o chat mostra | — |
+| `Write` | Cria ou sobrescreve um arquivo, mostrando o diff | ✅ |
+| `Edit` / `MultiEdit` | Troca trechos exatos de um arquivo; várias edições de uma vez, atômicas | ✅ |
+| `Glob` / `Grep` | Acha arquivos por padrão e busca texto (regex) no conteúdo | — |
+| `Bash` | Roda comandos com a saída ao vivo; também em segundo plano | ✅ |
+| `BashOutput` / `KillShell` | Acompanha e encerra comandos em segundo plano | — |
+| `WebSearch` / `WebFetch` | Pesquisa na web e lê páginas, sem chave de API | — |
+| `TodoWrite` | Mantém a lista de tarefas que aparece embaixo do chat | — |
+| `Task` | Delega uma subtarefa a um subagente, que pode usar outro modelo | conforme o uso |
+| `Browser*` | Controla o navegador integrado: navegar, clicar, digitar, ler, console, rede e prints | conforme o modo |
+| `SemanticSearch` | Acha código pelo significado (opcional, com ChromaDB) | — |
+| `Skill` | Carrega as instruções de uma skill instalada | — |
+| `mcp__*` | Ferramentas dos servidores MCP configurados | ✅ |
+
+## Modelos e provedores
+
+Qualquer API compatível com OpenAI funciona. Os provedores abaixo já vêm prontos em **Configurações → APIs →
+Nova API**, com a URL e o link para criar a chave:
+
+| | | |
+|---|---|---|
+| Claude (Anthropic) | ChatGPT (OpenAI) | Grok (xAI) |
+| Gemini (Google) | OpenRouter | DeepSeek |
+| Qwen (Alibaba Cloud) | Mistral | NVIDIA (NIM) |
+
+**Servidores locais:** llama.cpp (`llama-server`), Ollama, LM Studio e vLLM. O GhostCode lê a janela de
+contexto do próprio servidor e funciona com modelos pequenos, inclusive os que não têm *tool calling* nativo.
+
+## Atualizações
+
+O app instalado procura versões novas sozinho, baixa em segundo plano e avisa quando uma está pronta. Ela é
+instalada na hora, pelo botão **Reiniciar e atualizar**, ou ao sair pelo **Sair** da bandeja. Para procurar manualmente, use **Configurações → Geral →
+Procurar agora**. As novidades de cada versão ficam na página de [Releases](https://github.com/k19x/ghostcode-releases/releases).
+
+## Privacidade
+
+- As chaves de API ficam só no seu computador (`~/.ghostcode/`) e vão apenas para o provedor de cada uma.
+- Com um modelo local, nada sai da sua máquina.
+- O app não coleta telemetria.
+
+---
+
+<p align="center">
+  <sub>Feito por <b>Caique Pascoal</b>. Este repositório guarda só os instaladores e as atualizações; o
+  código-fonte fica em um repositório privado.</sub>
+</p>
