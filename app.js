@@ -5,6 +5,20 @@
   const GHOST = 'M16 30a16 16 0 0 1 32 0V51q-2.67-3.5-5.33 0t-5.33 0t-5.34 0t-5.33 0t-5.33 0t-5.34 0Z'
   const $ = (s, el = document) => el.querySelector(s)
   const $$ = (s, el = document) => [...el.querySelectorAll(s)]
+  // idioma (i18n.js): o texto que este arquivo desenha vem nas duas línguas e é refeito no evento "gc:lang"
+  const T = (pt, en) => (window.GC_I18N ? window.GC_I18N.t(pt, en) : pt)
+  // as dicas dos mascotes vêm do desktop/src/mascots.ts em português; o inglês fica aqui
+  const HINT_EN = {
+    ghost: 'The classic ghost, with the prompt in its eyes',
+    shell: 'Lives in the terminal: its face is a blinking prompt',
+    root: 'Has permission for everything and makes sure you know it',
+    debug: 'Won’t put the magnifying glass down until it finds the bug',
+    cache: 'Remembers everything and smiles on a hit',
+    daemon: 'Runs in the background and never sleeps',
+    null: 'Barely here: spends the day napping',
+    segfault: 'Hit a null pointer and came back to haunt you',
+  }
+  const hintOf = m => T(m.hint, HINT_EN[m.id] || m.hint)
 
   const rgb = hex => { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255] }
   /** cor de destaque: o corpo, ou o detalhe quando o corpo é apagado (Daemon cinza, Segfault osso) — igual ao app */
@@ -40,9 +54,11 @@
   }
 
   // troca o mascote: o grande, os ícones da marca e a cor do site inteiro
+  let current = null
   function choose(id) {
     const m = MASCOTS.find(x => x.id === id) || MASCOTS[0]
     if (!m) return
+    current = m.id
     const ac = accentOf(m.colors)
     const root = document.documentElement.style
     root.setProperty('--ac', ac)
@@ -51,7 +67,7 @@
     root.setProperty('--ac-soft', `rgba(${r}, ${g}, ${b}, .15)`)
     $('[data-mascot-big]').innerHTML = svgFor(m)
     $$('[data-mascot-icon]').forEach(el => { el.innerHTML = svgFor(m) })
-    $('[data-picker-name]').innerHTML = `<b>${m.name}</b> · ${m.hint}`
+    $('[data-picker-name]').innerHTML = `<b>${m.name}</b> · ${hintOf(m)}`
     $$('[data-picker] button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.id === m.id)))
     $$('[data-mascots] .mascot-card').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.id === m.id)))
     try { localStorage.setItem('gc_site_mascot', m.id) } catch { /* sem armazenamento: tudo bem */ }
@@ -74,7 +90,7 @@
     card.className = 'mascot-card'
     card.dataset.id = m.id
     card.style.setProperty('--c', accentOf(m.colors))
-    card.innerHTML = `<div class="art">${svgFor(m)}</div><h3>${m.name}</h3><p>${m.hint}</p>`
+    card.innerHTML = `<div class="art">${svgFor(m)}</div><h3>${m.name}</h3><p>${hintOf(m)}</p>`
     card.onclick = () => { choose(m.id); window.scrollTo({ top: 0, behavior: 'smooth' }) }
     grid.appendChild(card)
   })
@@ -82,29 +98,38 @@
   try { saved = localStorage.getItem('gc_site_mascot') } catch { /* nada */ }
   choose(saved || 'ghost')
 
-  // prints do app em abas
+  // prints do app em abas: [arquivo, aba PT, legenda PT, aba EN, legenda EN]
   const SHOTS = [
-    ['chat', 'Conversa', 'O agente acha o bug, edita o arquivo, roda os testes e mostra o diff no painel de código.'],
-    ['modelos', 'Modelos', 'Busca, modo Auto, modelos agrupados por API e etiquetas de free, visão e contexto.'],
-    ['apis', 'APIs', 'Várias APIs salvas, failover e o teste de saúde de cada modelo.'],
-    ['dividido', 'Chat dividido', 'Duas conversas lado a lado, cada uma com o próprio agente, histórico e modelo.'],
-    ['mascotes', 'Mascotes', 'Oito fantasmas em pixel art: cada um muda o nome, a cor e o ícone do app.'],
-    ['chat-claro', 'Tema claro', 'Tema claro, escuro ou do sistema. Aqui com o mascote Root.'],
+    ['chat', 'Conversa', 'O agente acha o bug, edita o arquivo, roda os testes e mostra o diff no painel de código.',
+      'Chat', 'The agent finds the bug, edits the file, runs the tests and shows the diff in the code panel.'],
+    ['modelos', 'Modelos', 'Busca, modo Auto, modelos agrupados por API e etiquetas de free, visão e contexto.',
+      'Models', 'Search, Auto mode, models grouped by API and tags for free, vision and context.'],
+    ['apis', 'APIs', 'Várias APIs salvas, failover e o teste de saúde de cada modelo.',
+      'APIs', 'Several saved APIs, failover and a health check for each model.'],
+    ['dividido', 'Chat dividido', 'Duas conversas lado a lado, cada uma com o próprio agente, histórico e modelo.',
+      'Split chat', 'Two conversations side by side, each with its own agent, history and model.'],
+    ['mascotes', 'Mascotes', 'Oito fantasmas em pixel art: cada um muda o nome, a cor e o ícone do app.',
+      'Mascots', 'Eight pixel-art ghosts: each one changes the app’s name, color and icon.'],
+    ['chat-claro', 'Tema claro', 'Tema claro, escuro ou do sistema. Aqui com o mascote Root.',
+      'Light theme', 'Light, dark or system theme. Here with the Root mascot.'],
   ]
   const shotTabs = $('[data-shots]')
   const shotImg = $('[data-shot]')
   const shotCap = $('[data-shot-caption]')
+  let shot = 0
   function showShot(i) {
-    const [file, , cap] = SHOTS[i]
+    shot = i
+    const [file, , capPt, , capEn] = SHOTS[i]
+    const cap = T(capPt, capEn)
     shotImg.src = `img/${file}.png`
     shotImg.alt = cap
     shotCap.textContent = cap
     $$('button', shotTabs).forEach((b, j) => b.setAttribute('aria-selected', String(i === j)))
   }
-  SHOTS.forEach(([, label], i) => {
+  SHOTS.forEach(([, labelPt, , labelEn], i) => {
     const b = document.createElement('button')
     b.setAttribute('role', 'tab')
-    b.textContent = label
+    b.textContent = T(labelPt, labelEn)
     b.onclick = () => showShot(i)
     shotTabs.appendChild(b)
   })
@@ -120,28 +145,43 @@
   $$('[data-copy]').forEach(btn => {
     btn.onclick = async () => {
       const text = btn.parentElement.querySelector('code').textContent
-      try { await navigator.clipboard.writeText(text); btn.textContent = 'Copiado' } catch { btn.textContent = 'Selecione e copie' }
-      setTimeout(() => { btn.textContent = 'Copiar' }, 1600)
+      try { await navigator.clipboard.writeText(text); btn.textContent = T('Copiado', 'Copied') } catch { btn.textContent = T('Selecione e copie', 'Select and copy') }
+      setTimeout(() => { btn.textContent = T('Copiar', 'Copy') }, 1600)
     }
   })
 
   // demonstração do agente: as linhas aparecem uma a uma (sem animação se o sistema pedir menos movimento)
+  // [classe, PT, EN]
   const LINES = [
-    ['you', 'o teste de datas está falhando, conserta?'],
-    ['tool', '<b>Read</b>  src/datas.py'],
-    ['tool', '<b>Bash</b>  pytest tests/test_datas.py'],
-    ['', '  1 failed: esperava 2026-02-28, veio 2026-03-01'],
-    ['tool', '<b>Edit</b>  src/datas.py  (+3 −1)'],
-    ['tool', '<b>Bash</b>  pytest'],
-    ['ok', '  ✓ 48 passed in 2.1s'],
-    ['say', 'Pronto: o último dia do mês estourava em fevereiro. Corrigi e todos os testes passam.'],
+    ['you', 'o teste de datas está falhando, conserta?', 'the date test is failing, can you fix it?'],
+    ['tool', '<b>Read</b>  src/datas.py', '<b>Read</b>  src/dates.py'],
+    ['tool', '<b>Bash</b>  pytest tests/test_datas.py', '<b>Bash</b>  pytest tests/test_dates.py'],
+    ['', '  1 failed: esperava 2026-02-28, veio 2026-03-01', '  1 failed: expected 2026-02-28, got 2026-03-01'],
+    ['tool', '<b>Edit</b>  src/datas.py  (+3 −1)', '<b>Edit</b>  src/dates.py  (+3 −1)'],
+    ['tool', '<b>Bash</b>  pytest', '<b>Bash</b>  pytest'],
+    ['ok', '  ✓ 48 passed in 2.1s', '  ✓ 48 passed in 2.1s'],
+    ['say', 'Pronto: o último dia do mês estourava em fevereiro. Corrigi e todos os testes passam.',
+      'Done: the last day of the month overflowed in February. Fixed it, and all tests pass.'],
   ]
   const term = $('[data-term]')
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  let shown = -1
   function render(n) {
-    term.innerHTML = LINES.slice(0, n).map(([cls, html]) => `<div class="${cls}">${html}</div>`).join('') +
+    shown = n
+    term.innerHTML = LINES.slice(0, n).map(([cls, pt, en]) => `<div class="${cls}">${T(pt, en)}</div>`).join('') +
       (n < LINES.length ? '<span class="cursor"></span>' : '')
   }
+  // troca de idioma: refaz o que foi desenhado aqui
+  document.addEventListener('gc:lang', () => {
+    if (current) choose(current)
+    $$('[data-mascots] .mascot-card').forEach(card => {
+      const m = MASCOTS.find(x => x.id === card.dataset.id)
+      if (m) $('p', card).textContent = hintOf(m)
+    })
+    $$('button', shotTabs).forEach((b, i) => { b.textContent = T(SHOTS[i][1], SHOTS[i][3]) })
+    showShot(shot)
+    if (shown >= 0) render(shown)
+  })
   if (still) render(LINES.length)
   else {
     let n = 0

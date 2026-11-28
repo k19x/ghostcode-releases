@@ -14,61 +14,65 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <header class="nav">
-    <a class="brand" href="#topo" aria-label="GhostCode, início">
+    <a class="brand" href="#topo" aria-label="GhostCode, início" data-i18n-attr="aria-label:home">
       <span class="brand-mark" data-mascot-icon></span>
       <span>Ghost<b>Code</b></span>
     </a>
-    <nav class="nav-links" aria-label="Seções">
-      <a href="#funcoes">Funções</a>
-      <a href="#mascotes">Mascotes</a>
-      <a href="#celular">Celular</a>
-      <a href="#perguntas">Perguntas</a>
+    <nav class="nav-links" aria-label="Seções" data-i18n-attr="aria-label:sections">
+      <a href="#funcoes" data-i18n="navFeatures">Funções</a>
+      <a href="#mascotes" data-i18n="navMascots">Mascotes</a>
+      <a href="#celular" data-i18n="navPhone">Celular</a>
+      <a href="#perguntas" data-i18n="navFaq">Perguntas</a>
     </nav>
-    <a class="btn btn-small" href="#download">Baixar</a>
+    <div class="lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:language">
+      <button type="button" data-lang="pt" aria-pressed="true" title="Português">PT</button>
+      <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+    </div>
+    <a class="btn btn-small" href="#download" data-i18n="download">Baixar</a>
   </header>
 
   <main id="topo">
     <!-- Topo: o mascote (troca a cor do site) e o agente trabalhando -->
     <section class="hero">
       <div class="hero-text">
-        <p class="eyebrow"><span class="dot"></span> Windows e Linux · app Android</p>
-        <h1>O agente de código que <em>trabalha até terminar</em>.</h1>
-        <p class="lead">
+        <p class="eyebrow" data-i18n="eyebrow"><span class="dot"></span> Windows e Linux · app Android</p>
+        <h1 data-i18n="heroTitle">O agente de código que <em>trabalha até terminar</em>.</h1>
+        <p class="lead" data-i18n="heroLead">
           O GhostCode lê, edita e roda o seu projeto, mostra cada passo enquanto trabalha e funciona com
           <b>modelos locais</b> ou <b>na nuvem</b>. Sem chave? O modo <b>Auto</b> escolhe sozinho um modelo free que
           esteja respondendo.
         </p>
         <div class="actions">
-          <a class="btn" href="#download">Baixar</a>
-          <a class="btn btn-ghost" href="#funcoes">Ver o que ele faz</a>
+          <a class="btn" href="#download" data-i18n="download">Baixar</a>
+          <a class="btn btn-ghost" href="#funcoes" data-i18n="heroSee">Ver o que ele faz</a>
         </div>
-        <p class="fine">Instalador com tudo incluído. Atualiza sozinho.</p>
+        <p class="fine" data-i18n="heroFine">Instalador com tudo incluído. Atualiza sozinho.</p>
       </div>
 
       <div class="hero-stage">
         <div class="glow"></div>
         <div class="mascot-big" data-mascot-big aria-hidden="true"></div>
         <div class="shadow"></div>
-        <div class="picker" role="radiogroup" aria-label="Escolha o mascote" data-picker></div>
+        <div class="picker" role="radiogroup" aria-label="Escolha o mascote" data-i18n-attr="aria-label:pickMascot" data-picker></div>
         <p class="picker-name" data-picker-name></p>
       </div>
     </section>
 
     <!-- O agente em ação -->
     <section class="terminal-wrap">
-      <div class="terminal" aria-label="Exemplo do agente trabalhando">
-        <div class="term-bar"><i></i><i></i><i></i><span>ghostcode — meu-projeto</span></div>
+      <div class="terminal" aria-label="Exemplo do agente trabalhando" data-i18n-attr="aria-label:termExample">
+        <div class="term-bar"><i></i><i></i><i></i><span data-i18n="termTitle">ghostcode — meu-projeto</span></div>
         <div class="term-body" data-term></div>
       </div>
     </section>
 
     <!-- Funciona com -->
     <section class="works">
-      <p class="label">Funciona com</p>
+      <p class="label" data-i18n="worksWith">Funciona com</p>
       <ul class="chips">
         <li>Claude</li><li>OpenAI</li><li>Gemini</li><li>OpenRouter</li><li>DeepSeek</li><li>Mistral</li><li>Grok</li>
         <li>NVIDIA NIM</li><li>Qwen</li><li>Ollama</li><li>LM Studio</li><li>llama.cpp</li><li>vLLM</li><li>Claude Code (CLI)</li>
@@ -77,8 +81,8 @@
 
     <!-- Telas -->
     <section class="section" id="telas">
-      <h2>Feito para acompanhar o agente</h2>
-      <p class="section-lead">Cada ferramenta vira um card com a entrada, a saída e o tempo. Edições abrem o diff no painel de código.</p>
+      <h2 data-i18n="shotsTitle">Feito para acompanhar o agente</h2>
+      <p class="section-lead" data-i18n="shotsLead">Cada ferramenta vira um card com a entrada, a saída e o tempo. Edições abrem o diff no painel de código.</p>
       <div class="tabs" role="tablist" data-shots></div>
       <figure class="window">
         <div class="window-bar"><i></i><i></i><i></i></div>
@@ -89,150 +93,150 @@
 
     <!-- Funções -->
     <section class="section" id="funcoes">
-      <h2>O que ele faz</h2>
+      <h2 data-i18n="featuresTitle">O que ele faz</h2>
       <div class="grid">
         <article class="card">
           <div class="icon">⟳</div>
-          <h3>Trabalha até terminar</h3>
-          <p>Lê, cria e edita arquivos, roda comandos, busca na web e mantém uma lista de tarefas, num loop que só para quando a tarefa acaba.</p>
+          <h3 data-i18n="f1Title">Trabalha até terminar</h3>
+          <p data-i18n="f1Text">Lê, cria e edita arquivos, roda comandos, busca na web e mantém uma lista de tarefas, num loop que só para quando a tarefa acaba.</p>
         </article>
         <article class="card">
           <div class="icon">✦</div>
-          <h3>Modo Auto</h3>
-          <p>Escolhe o modelo free mais capaz que está respondendo e troca para o próximo se ele falhar ou atingir o limite. Com failover entre as suas APIs.</p>
+          <h3 data-i18n="f2Title">Modo Auto</h3>
+          <p data-i18n="f2Text">Escolhe o modelo free mais capaz que está respondendo e troca para o próximo se ele falhar ou atingir o limite. Com failover entre as suas APIs.</p>
         </article>
         <article class="card">
           <div class="icon">⇉</div>
-          <h3>Subagentes em paralelo</h3>
-          <p>Delega partes da tarefa, até para outro modelo, com escrita isolada por arquivo. Um painel acompanha cada subagente ao vivo.</p>
+          <h3 data-i18n="f3Title">Subagentes em paralelo</h3>
+          <p data-i18n="f3Text">Delega partes da tarefa, até para outro modelo, com escrita isolada por arquivo. Um painel acompanha cada subagente ao vivo.</p>
         </article>
         <article class="card">
           <div class="icon">▣</div>
-          <h3>Código, terminal e navegador</h3>
-          <p>Editor com diff, terminal integrado e um navegador que o próprio agente controla: clica, digita, lê a página e vê o console.</p>
+          <h3 data-i18n="f4Title">Código, terminal e navegador</h3>
+          <p data-i18n="f4Text">Editor com diff, terminal integrado e um navegador que o próprio agente controla: clica, digita, lê a página e vê o console.</p>
         </article>
         <article class="card">
           <div class="icon">⤺</div>
-          <h3>Voltar atrás</h3>
-          <p><code>/rewind</code> (ou Esc Esc) volta a conversa e os arquivos para antes de um turno. Nada se perde no caminho.</p>
+          <h3 data-i18n="f5Title">Voltar atrás</h3>
+          <p data-i18n="f5Text"><code>/rewind</code> (ou Esc Esc) volta a conversa e os arquivos para antes de um turno. Nada se perde no caminho.</p>
         </article>
         <article class="card">
           <div class="icon">⛨</div>
-          <h3>Você no controle</h3>
-          <p>Modos de permissão: pergunta antes, edita sozinho ou deixa as regras do modo auto liberarem o seguro e bloquearem o perigoso.</p>
+          <h3 data-i18n="f6Title">Você no controle</h3>
+          <p data-i18n="f6Text">Modos de permissão: pergunta antes, edita sozinho ou deixa as regras do modo auto liberarem o seguro e bloquearem o perigoso.</p>
         </article>
       </div>
     </section>
 
     <!-- Mascotes -->
     <section class="section" id="mascotes">
-      <h2>Oito fantasmas, um para cada jeito</h2>
-      <p class="section-lead">Cada mascote muda o nome, a cor e o ícone do app, e reage ao agente: trabalha, comemora, treme no erro. Clique para experimentar a cor.</p>
+      <h2 data-i18n="mascotsTitle">Oito fantasmas, um para cada jeito</h2>
+      <p class="section-lead" data-i18n="mascotsLead">Cada mascote muda o nome, a cor e o ícone do app, e reage ao agente: trabalha, comemora, treme no erro. Clique para experimentar a cor.</p>
       <div class="mascots" data-mascots></div>
     </section>
 
     <!-- Celular -->
     <section class="section phone-section" id="celular">
       <div class="phone-text">
-        <h2>E no celular também</h2>
-        <p class="section-lead">O app Android conversa com o GhostCode do seu PC pela rede de casa, com o mascote reagindo a cada passo.</p>
+        <h2 data-i18n="phoneTitle">E no celular também</h2>
+        <p class="section-lead" data-i18n="phoneLead">O app Android conversa com o GhostCode do seu PC pela rede de casa, com o mascote reagindo a cada passo.</p>
         <ul class="ticks">
-          <li><b>Modo PC:</b> peça algo e acompanhe o agente trabalhando no seu computador, com Aprovar/Recusar.</li>
-          <li><b>Tarefas do mascote:</b> "rodar os testes todo dia às 8h", "avisar se o CI falhar", e o PC faz sozinho.</li>
-          <li><b>Notificações:</b> o celular avisa quando o mascote termina ou pede aprovação, com o app fechado.</li>
-          <li><b>Modo Assistente:</b> converse direto com a sua API, sem o PC. A chave fica só no celular.</li>
+          <li data-i18n="phone1"><b>Modo PC:</b> peça algo e acompanhe o agente trabalhando no seu computador, com Aprovar/Recusar.</li>
+          <li data-i18n="phone2"><b>Tarefas do mascote:</b> "rodar os testes todo dia às 8h", "avisar se o CI falhar", e o PC faz sozinho.</li>
+          <li data-i18n="phone3"><b>Notificações:</b> o celular avisa quando o mascote termina ou pede aprovação, com o app fechado.</li>
+          <li data-i18n="phone4"><b>Modo Assistente:</b> converse direto com a sua API, sem o PC. A chave fica só no celular.</li>
         </ul>
-        <p class="fine">Pareamento por QR code. Sem servidor no meio: fala direto com o seu PC.</p>
+        <p class="fine" data-i18n="phoneFine">Pareamento por QR code. Sem servidor no meio: fala direto com o seu PC.</p>
       </div>
       <div class="phones">
-        <img src="img/app-tarefas.jpg" alt="Aba Tarefas do app Android" loading="lazy" width="480" height="1007">
-        <img src="img/app-pc.jpg" alt="Modo PC do app Android, com sugestões de pedidos" loading="lazy" width="480" height="1007">
-        <img src="img/app-assistente.jpg" alt="Modo Assistente do app Android" loading="lazy" width="480" height="1007">
+        <img src="img/app-tarefas.jpg" alt="Aba Tarefas do app Android" data-i18n-attr="alt:altTasks" loading="lazy" width="480" height="1007">
+        <img src="img/app-pc.jpg" alt="Modo PC do app Android, com sugestões de pedidos" data-i18n-attr="alt:altPc" loading="lazy" width="480" height="1007">
+        <img src="img/app-assistente.jpg" alt="Modo Assistente do app Android" data-i18n-attr="alt:altAssistant" loading="lazy" width="480" height="1007">
       </div>
     </section>
 
     <!-- Download -->
     <section class="section" id="download">
-      <h2>Baixe e comece</h2>
-      <p class="section-lead">O instalador traz o próprio Python e as dependências: não precisa instalar nada antes.</p>
+      <h2 data-i18n="downloadTitle">Baixe e comece</h2>
+      <p class="section-lead" data-i18n="downloadLead">O instalador traz o próprio Python e as dependências: não precisa instalar nada antes.</p>
       <div class="tabs" role="tablist" data-os>
         <button role="tab" data-os-tab="win" aria-selected="true">Windows</button>
         <button role="tab" data-os-tab="deb">Debian / Ubuntu</button>
         <button role="tab" data-os-tab="appimage">Linux (AppImage)</button>
       </div>
       <div class="os-panel" data-os-panel="win">
-        <ol>
+        <ol data-i18n="winSteps">
           <li>Baixe o <code>GhostCode-Desktop-Setup.exe</code> na página de versões.</li>
           <li>Execute e escolha a pasta. Se o Windows avisar (o instalador ainda não é assinado), clique em <b>Mais informações → Executar assim mesmo</b>.</li>
           <li>Abra o GhostCode, escolha uma API ou deixe no modo <b>Auto</b>.</li>
         </ol>
       </div>
       <div class="os-panel" data-os-panel="deb" hidden>
-        <div class="code"><code>sudo apt install ./GhostCode-Desktop-*-amd64.deb</code><button data-copy>Copiar</button></div>
+        <div class="code"><code>sudo apt install ./GhostCode-Desktop-*-amd64.deb</code><button data-copy data-i18n="copy">Copiar</button></div>
       </div>
       <div class="os-panel" data-os-panel="appimage" hidden>
-        <div class="code"><code>chmod +x GhostCode-Desktop-*-x86_64.AppImage &amp;&amp; ./GhostCode-Desktop-*-x86_64.AppImage</code><button data-copy>Copiar</button></div>
+        <div class="code"><code>chmod +x GhostCode-Desktop-*-x86_64.AppImage &amp;&amp; ./GhostCode-Desktop-*-x86_64.AppImage</code><button data-copy data-i18n="copy">Copiar</button></div>
       </div>
       <div class="actions center">
-        <a class="btn" href="https://github.com/k19x/ghostcode-releases/releases" rel="noopener">Ver as versões</a>
-        <a class="btn btn-ghost" href="#terminal">Instalar pelo terminal</a>
+        <a class="btn" href="https://github.com/k19x/ghostcode-releases/releases" rel="noopener" data-i18n="seeReleases">Ver as versões</a>
+        <a class="btn btn-ghost" href="#terminal" data-i18n="installTerminal">Instalar pelo terminal</a>
       </div>
     </section>
 
     <!-- Instalar pelo terminal (site/install.ps1 e site/install.sh) -->
     <section class="section" id="terminal">
-      <h2>Instalar pelo terminal</h2>
-      <p class="section-lead">Um comando baixa a versão mais recente, confere o sha512 com o da release e instala. Se o arquivo não bater, nada é instalado.</p>
+      <h2 data-i18n="installTerminal">Instalar pelo terminal</h2>
+      <p class="section-lead" data-i18n="terminalLead">Um comando baixa a versão mais recente, confere o sha512 com o da release e instala. Se o arquivo não bater, nada é instalado.</p>
       <div class="install-grid">
         <article class="install-card">
           <h3>Windows <span>PowerShell</span></h3>
-          <div class="code"><code>irm https://k19x.github.io/ghostcode-releases/install.ps1 | iex</code><button data-copy>Copiar</button></div>
-          <p class="fine">Roda o instalador em silêncio e abre o GhostCode no fim. Não mexe na execution policy.</p>
+          <div class="code"><code>irm https://k19x.github.io/ghostcode-releases/install.ps1 | iex</code><button data-copy data-i18n="copy">Copiar</button></div>
+          <p class="fine" data-i18n="winFine">Roda o instalador em silêncio e abre o GhostCode no fim. Não mexe na execution policy.</p>
         </article>
         <article class="install-card">
           <h3>Linux <span>x86_64</span></h3>
-          <div class="code"><code>curl -fsSL https://k19x.github.io/ghostcode-releases/install.sh | bash</code><button data-copy>Copiar</button></div>
-          <p class="fine">Com apt (Debian, Ubuntu, Mint, Kali) instala o <code>.deb</code>; nas outras distribuições, o AppImage em <code>~/.local/bin/ghostcode</code> com atalho no menu.</p>
+          <div class="code"><code>curl -fsSL https://k19x.github.io/ghostcode-releases/install.sh | bash</code><button data-copy data-i18n="copy">Copiar</button></div>
+          <p class="fine" data-i18n="linuxFine">Com apt (Debian, Ubuntu, Mint, Kali) instala o <code>.deb</code>; nas outras distribuições, o AppImage em <code>~/.local/bin/ghostcode</code> com atalho no menu.</p>
         </article>
       </div>
       <details class="read-first">
-        <summary>Prefere baixar e ler o script antes de rodar?</summary>
+        <summary data-i18n="readFirst">Prefere baixar e ler o script antes de rodar?</summary>
         <div class="read-first-body">
-          <p><b>Windows</b>: baixe, leia e rode.</p>
-          <div class="code"><code>irm https://k19x.github.io/ghostcode-releases/install.ps1 -OutFile install.ps1</code><button data-copy>Copiar</button></div>
-          <div class="code"><code>notepad install.ps1</code><button data-copy>Copiar</button></div>
-          <div class="code"><code>Get-Content .\install.ps1 -Raw | iex</code><button data-copy>Copiar</button></div>
-          <p><b>Linux</b>: baixe, leia e rode.</p>
-          <div class="code"><code>curl -fsSL -o install.sh https://k19x.github.io/ghostcode-releases/install.sh</code><button data-copy>Copiar</button></div>
-          <div class="code"><code>less install.sh</code><button data-copy>Copiar</button></div>
-          <div class="code"><code>bash install.sh</code><button data-copy>Copiar</button></div>
+          <p data-i18n="readWin"><b>Windows</b>: baixe, leia e rode.</p>
+          <div class="code"><code>irm https://k19x.github.io/ghostcode-releases/install.ps1 -OutFile install.ps1</code><button data-copy data-i18n="copy">Copiar</button></div>
+          <div class="code"><code>notepad install.ps1</code><button data-copy data-i18n="copy">Copiar</button></div>
+          <div class="code"><code>Get-Content .\install.ps1 -Raw | iex</code><button data-copy data-i18n="copy">Copiar</button></div>
+          <p data-i18n="readLinux"><b>Linux</b>: baixe, leia e rode.</p>
+          <div class="code"><code>curl -fsSL -o install.sh https://k19x.github.io/ghostcode-releases/install.sh</code><button data-copy data-i18n="copy">Copiar</button></div>
+          <div class="code"><code>less install.sh</code><button data-copy data-i18n="copy">Copiar</button></div>
+          <div class="code"><code>bash install.sh</code><button data-copy data-i18n="copy">Copiar</button></div>
         </div>
       </details>
     </section>
 
     <!-- Perguntas -->
     <section class="section" id="perguntas">
-      <h2>Perguntas</h2>
+      <h2 data-i18n="faqTitle">Perguntas</h2>
       <div class="faq">
-        <details><summary>Preciso pagar por um modelo?</summary><p>Não. Com o modo Auto você não precisa nem de chave paga: ele usa os modelos free que estiverem respondendo (NVIDIA, os <code>:free</code> do OpenRouter, ou um modelo rodando no seu PC).</p></details>
-        <details><summary>Funciona sem internet?</summary><p>Funciona com modelos locais: llama.cpp, Ollama, LM Studio ou vLLM no seu computador. Nesse caso, nada sai da sua máquina.</p></details>
-        <details><summary>O agente pode estragar meu projeto?</summary><p>Você escolhe o modo de permissão: perguntar antes de editar e rodar comandos, liberar só as edições ou deixar as regras decidirem o que é seguro. E o <code>/rewind</code> volta arquivos e conversa para antes de qualquer turno.</p></details>
-        <details><summary>Quais sistemas?</summary><p>Windows 10/11 (64 bits) e Linux (.deb para Debian/Ubuntu e AppImage para as outras distribuições). O app de celular é para Android.</p></details>
-        <details><summary>Onde ficam as minhas chaves de API?</summary><p>No seu computador (e, no Modo Assistente, só no celular, no cofre do Android). O GhostCode não tem servidor próprio no meio.</p></details>
+        <details data-i18n="faq1"><summary>Preciso pagar por um modelo?</summary><p>Não. Com o modo Auto você não precisa nem de chave paga: ele usa os modelos free que estiverem respondendo (NVIDIA, os <code>:free</code> do OpenRouter, ou um modelo rodando no seu PC).</p></details>
+        <details data-i18n="faq2"><summary>Funciona sem internet?</summary><p>Funciona com modelos locais: llama.cpp, Ollama, LM Studio ou vLLM no seu computador. Nesse caso, nada sai da sua máquina.</p></details>
+        <details data-i18n="faq3"><summary>O agente pode estragar meu projeto?</summary><p>Você escolhe o modo de permissão: perguntar antes de editar e rodar comandos, liberar só as edições ou deixar as regras decidirem o que é seguro. E o <code>/rewind</code> volta arquivos e conversa para antes de qualquer turno.</p></details>
+        <details data-i18n="faq4"><summary>Quais sistemas?</summary><p>Windows 10/11 (64 bits) e Linux (.deb para Debian/Ubuntu e AppImage para as outras distribuições). O app de celular é para Android.</p></details>
+        <details data-i18n="faq5"><summary>Onde ficam as minhas chaves de API?</summary><p>No seu computador (e, no Modo Assistente, só no celular, no cofre do Android). O GhostCode não tem servidor próprio no meio.</p></details>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <a class="brand" href="#topo"><span class="brand-mark" data-mascot-icon></span><span>Ghost<b>Code</b></span></a>
-    <p>Agente de código com interface própria, para modelos locais e na nuvem.</p>
+    <p data-i18n="footerTagline">Agente de código com interface própria, para modelos locais e na nuvem.</p>
     <div class="author">
-      <span>Por: <b>Caique Pascoal</b></span>
-      <a class="social" href="https://github.com/k19x" target="_blank" rel="noopener" aria-label="GitHub de Caique Pascoal">
+      <span data-i18n="footerBy">Por: <b>Caique Pascoal</b></span>
+      <a class="social" href="https://github.com/k19x" target="_blank" rel="noopener" aria-label="GitHub de Caique Pascoal" data-i18n-attr="aria-label:github">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
         GitHub
       </a>
-      <a class="social" href="https://www.linkedin.com/in/caiquepascoalsecinf/" target="_blank" rel="noopener" aria-label="LinkedIn de Caique Pascoal">
+      <a class="social" href="https://www.linkedin.com/in/caiquepascoalsecinf/" target="_blank" rel="noopener" aria-label="LinkedIn de Caique Pascoal" data-i18n-attr="aria-label:linkedin">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
         LinkedIn
       </a>
@@ -241,7 +245,8 @@
   </footer>
 
   <script src="mascots.js"></script>
-  <script src="app.js?v=3"></script>
-  <script src="fx.js?v=4"></script>
+  <script src="i18n.js?v=1"></script>
+  <script src="app.js?v=4"></script>
+  <script src="fx.js?v=5"></script>
 </body>
 </html>

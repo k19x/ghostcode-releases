@@ -7,6 +7,11 @@
     pixels: 'Céu de pixels', codigo: 'Chuva de código', grade: 'Grade em perspectiva',
     fantasmas: 'Fantasmas flutuando', aurora: 'Aurora', constelacao: 'Constelação',
   }
+  const EFFECTS_EN = {
+    pixels: 'Pixel sky', codigo: 'Code rain', grade: 'Perspective grid',
+    fantasmas: 'Floating ghosts', aurora: 'Aurora', constelacao: 'Constellation',
+  }
+  const T = (pt, en) => (window.GC_I18N ? window.GC_I18N.t(pt, en) : pt)
   const params = new URLSearchParams(location.search)
   const pick = params.get('fx')
   const DEFAULTS = ['pixels', 'fantasmas']
@@ -16,10 +21,16 @@
   if (pick !== null) {
   const bar = document.createElement('nav')
   bar.className = 'fx-bar'
-  bar.setAttribute('aria-label', 'Efeito de fundo')
-  bar.innerHTML = '<span>Fundo:</span>' + Object.entries(EFFECTS).map(([k, v], i) =>
-    `<a href="?fx=${k}" title="${v}" ${k === fx ? 'aria-current="true"' : ''}>${i + 1}. ${v}</a>`).join('') +
-    `<a href="?fx=nenhum" ${!fx ? 'aria-current="true"' : ''}>Nenhum</a>`
+  const drawBar = () => {
+    bar.setAttribute('aria-label', T('Efeito de fundo', 'Background effect'))
+    bar.innerHTML = `<span>${T('Fundo:', 'Background:')}</span>` + Object.entries(EFFECTS).map(([k, pt], i) => {
+      const v = T(pt, EFFECTS_EN[k])
+      return `<a href="?fx=${k}" title="${v}" ${k === fx ? 'aria-current="true"' : ''}>${i + 1}. ${v}</a>`
+    }).join('') +
+      `<a href="?fx=nenhum" ${!fx ? 'aria-current="true"' : ''}>${T('Nenhum', 'None')}</a>`
+  }
+  drawBar()
+  document.addEventListener('gc:lang', drawBar)
   document.body.appendChild(bar)
   }
   if (!fx) return

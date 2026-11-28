@@ -43,6 +43,14 @@ em { font-style: normal; color: var(--ac); transition: color .4s; }
 .nav-links { display: flex; gap: 22px; margin-left: auto; }
 .nav-links a { text-decoration: none; color: var(--muted); font-weight: 500; }
 .nav-links a:hover { color: var(--text); }
+/* troca de idioma (i18n.js) */
+.lang { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 11px; }
+.lang button {
+  padding: 5px 9px; border: 0; border-radius: 8px; background: none; color: var(--muted);
+  font: 600 13px var(--sans); letter-spacing: .04em; cursor: pointer; transition: background .2s, color .2s;
+}
+.lang button:hover { color: var(--text); }
+.lang button[aria-pressed="true"] { background: var(--ac); color: var(--ac-fg); }
 
 /* botões */
 .btn {
@@ -198,9 +206,11 @@ h1 { font-size: clamp(40px, 6vw, 68px); }
   .grid { grid-template-columns: 1fr 1fr; }
   .mascots { grid-template-columns: repeat(2, 1fr); }
   .nav-links { display: none; }
-  .nav .btn { margin-left: auto; }
+  .nav .lang { margin-left: auto; }
 }
 @media (max-width: 560px) {
+  .nav { gap: 10px; }
+  .nav .btn-small { padding: 8px 12px; }
   .grid { grid-template-columns: 1fr; }
   .phones img:not(:nth-child(2)) { display: none; }
   .phones img:nth-child(2) { width: 70%; }
