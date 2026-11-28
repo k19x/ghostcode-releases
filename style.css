@@ -203,3 +203,15 @@ h1 { font-size: clamp(40px, 6vw, 68px); }
 }
 .social:hover { color: var(--text); border-color: var(--ac); }
 .social svg { width: 16px; height: 16px; }
+
+/* efeitos de fundo em teste (fx.js, ?fx=…) */
+.fx-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
+.fx-bar {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 20; display: flex; flex-wrap: wrap; justify-content: center;
+  align-items: center; gap: 6px; max-width: calc(100vw - 24px); padding: 8px 10px; border-radius: 16px; background: rgba(19, 19, 24, .92);
+  border: 1px solid var(--line); backdrop-filter: blur(10px); box-shadow: 0 16px 40px rgba(0,0,0,.5); font-size: 13px;
+}
+.fx-bar span { color: var(--faint); font-weight: 600; padding: 0 4px; }
+.fx-bar a { text-decoration: none; color: var(--muted); padding: 6px 10px; border-radius: 10px; font-weight: 600; white-space: nowrap; }
+.fx-bar a:hover { color: var(--text); background: var(--bg3); }
+.fx-bar a[aria-current="true"] { background: var(--ac); color: var(--ac-fg); }
