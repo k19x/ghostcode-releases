@@ -112,14 +112,58 @@
     return $null
   }
 
+  # Banner: o Ghost, mascote padrao do app (o logo com o prompt ">_" nos olhos), em pixel art 16x16.
+  # '#' corpo, 'w' branco, '.' transparente. Cada linha do terminal mostra duas linhas da grade com
+  # meio-bloco (o de cima na cor da letra, o de baixo na cor do fundo). So Write-Host com ConsoleColor:
+  # funciona ate no console antigo do 5.1, sem sequencias ANSI. O Red do console (#E74856) e quase o
+  # #e5484d do mascote.
+  function Show-Banner {
+    $art = @(
+      '......####......',
+      '....########....',
+      '...##########...',
+      '..############..',
+      '.##############.',
+      '.##############.',
+      '.###w##########.',
+      '.####w#########.',
+      '.#####w########.',
+      '.####w#########.',
+      '.###w###wwww###.',
+      '.##############.',
+      '.##############.',
+      '.##############.',
+      '.####..##..####.',
+      '.###...##...###.'
+    )
+    $color = @{ '#' = 'Red'; 'w' = 'White' }
+    $up = [string][char]0x2580; $down = [string][char]0x2584; $full = [string][char]0x2588
+    $side = @{
+      3 = @('GhostCode Desktop', 'White')
+      4 = @('instalador para Windows', 'DarkGray')
+    }
+    Write-Host ''
+    for ($r = 0; $r -lt $art.Count / 2; $r++) {
+      Write-Host '  ' -NoNewline
+      $top = $art[2 * $r]; $bottom = $art[2 * $r + 1]
+      for ($c = 0; $c -lt $top.Length; $c++) {
+        $t = $color[[string]$top[$c]]; $b = $color[[string]$bottom[$c]]
+        if ($t -and $b -and $t -eq $b) { Write-Host $full -ForegroundColor $t -NoNewline }
+        elseif ($t -and $b) { Write-Host $up -ForegroundColor $t -BackgroundColor $b -NoNewline }
+        elseif ($t) { Write-Host $up -ForegroundColor $t -NoNewline }
+        elseif ($b) { Write-Host $down -ForegroundColor $b -NoNewline }
+        else { Write-Host ' ' -NoNewline }
+      }
+      if ($side.ContainsKey($r)) { Write-Host ('    ' + $side[$r][0]) -ForegroundColor $side[$r][1] } else { Write-Host '' }
+    }
+    Write-Host ''
+  }
+
   $oldProtocol = [System.Net.ServicePointManager]::SecurityProtocol
   $tmp = $null
   $keep = $false
   try {
-    Write-Host ''
-    Write-Host 'GhostCode Desktop' -ForegroundColor White -NoNewline
-    Write-Host ' - instalador para Windows' -ForegroundColor DarkGray
-    Write-Host ''
+    Show-Banner
 
     if (-not [Environment]::Is64BitOperatingSystem) { throw (T 'o GhostCode Desktop s\u00f3 existe para Windows de 64 bits.') }
     if ([Environment]::OSVersion.Version.Major -lt 10) { throw (T 'o GhostCode Desktop precisa do Windows 10 ou 11.') }

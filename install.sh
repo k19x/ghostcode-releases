@@ -33,6 +33,62 @@ ok()   { printf '%s ok%s %s\n' "$C_OK" "$C_0" "$*" >&2; }
 warn() { printf '%s !!%s %s\n' "$C_WARN" "$C_0" "$*" >&2; }
 die()  { printf '%s erro:%s %s\n' "$C_ERR" "$C_0" "$*" >&2; exit 1; }
 
+# Banner: o Ghost, mascote padrão do app (o logo com o prompt ">_" nos olhos), em pixel art 16×16.
+# '#' corpo, 'w' branco, '.' transparente. Cada linha do terminal mostra duas linhas da grade com
+# meio-bloco (o de cima na cor da letra, o de baixo na cor do fundo). Truecolor quando o terminal
+# anuncia, senão 256 cores. Sem terminal, sem cor ou sem UTF-8, fica só o título.
+banner() {
+  local title="GhostCode Desktop" sub="instalador para Linux"
+  local locale="${LC_ALL:-${LC_CTYPE:-${LANG:-}}}"
+  if [ -z "$C_0" ] || [ "${TERM:-dumb}" = dumb ] || ! [[ "$locale" =~ [Uu][Tt][Ff]-?8 ]]; then
+    printf '\n%s%s%s %s· %s%s\n\n' "$C_B" "$title" "$C_0" "$C_DIM" "$sub" "$C_0" >&2
+    return 0
+  fi
+  local art=(
+    '......####......'
+    '....########....'
+    '...##########...'
+    '..############..'
+    '.##############.'
+    '.##############.'
+    '.###w##########.'
+    '.####w#########.'
+    '.#####w########.'
+    '.####w#########.'
+    '.###w###wwww###.'
+    '.##############.'
+    '.##############.'
+    '.##############.'
+    '.####..##..####.'
+    '.###...##...###.'
+  )
+  local body white
+  if [[ "${COLORTERM:-}" == *truecolor* || "${COLORTERM:-}" == *24bit* ]]; then
+    body='2;229;72;77'; white='2;255;255;255'
+  else
+    body='5;167'; white='5;231'
+  fi
+  local side=('' '' '' "${C_B}${title}${C_0}" "${C_DIM}${sub}${C_0}" '' '' '')
+  local r c t b line top bottom
+  printf '\n' >&2
+  for ((r = 0; r < ${#art[@]} / 2; r++)); do
+    top="${art[2 * r]}"; bottom="${art[2 * r + 1]}"; line='  '
+    for ((c = 0; c < ${#top}; c++)); do
+      case "${top:c:1}" in '#') t="$body" ;; w) t="$white" ;; *) t='' ;; esac
+      case "${bottom:c:1}" in '#') b="$body" ;; w) b="$white" ;; *) b='' ;; esac
+      if [ -n "$t" ] && [ "$t" = "$b" ]; then line+=$'\033[38;'"${t}m█"
+      elif [ -n "$t" ] && [ -n "$b" ]; then line+=$'\033[38;'"${t};48;${b}m▀"
+      elif [ -n "$t" ]; then line+=$'\033[38;'"${t}m▀"
+      elif [ -n "$b" ]; then line+=$'\033[38;'"${b}m▄"
+      else line+=' '
+      fi
+      line+="$C_0"
+    done
+    printf '%s    %s\n' "$line" "${side[r]}" >&2
+  done
+  printf '\n' >&2
+}
+
 need() { command -v "$1" >/dev/null 2>&1 || die "preciso do '$1' instalado para continuar."; }
 
 # Só HTTPS, inclusive nos redirecionamentos (o GitHub manda o download para outro host).
@@ -138,7 +194,7 @@ EOF
 }
 
 main() {
-  printf '\n%sGhostCode Desktop%s %s· instalador para Linux%s\n\n' "$C_B" "$C_0" "$C_DIM" "$C_0" >&2
+  banner
 
   [ "$(uname -s)" = "Linux" ] || die "este instalador é para Linux. No Windows, use o install.ps1 (veja $RELEASES_URL)."
   local arch; arch="$(uname -m)"
