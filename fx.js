@@ -1,4 +1,5 @@
-// Fundo do site: um canvas atrás de todo o conteúdo, na cor do mascote escolhido (--ac). O padrão é o céu de pixels.
+// Fundo do site: um canvas atrás de todo o conteúdo, na cor do mascote escolhido (--ac). A cada carregamento da
+// página, sorteia entre o céu de pixels e os fantasmas flutuando.
 // Para comparar os outros (testes): ?fx=pixels | codigo | grade | fantasmas | aurora | constelacao | nenhum, que
 // também mostra um seletor embaixo. Quem pede "reduzir movimento" no sistema vê um quadro parado.
 (() => {
@@ -8,7 +9,8 @@
   }
   const params = new URLSearchParams(location.search)
   const pick = params.get('fx')
-  const fx = pick === null ? 'pixels' : EFFECTS[pick] ? pick : null
+  const DEFAULTS = ['pixels', 'fantasmas']
+  const fx = pick === null ? DEFAULTS[Math.floor(Math.random() * DEFAULTS.length)] : EFFECTS[pick] ? pick : null
 
   // seletor para comparar (só com ?fx no endereço)
   if (pick !== null) {
@@ -21,6 +23,7 @@
   document.body.appendChild(bar)
   }
   if (!fx) return
+  document.documentElement.dataset.fx = fx            // qual saiu (para testes e para o CSS, se precisar)
 
   const canvas = document.createElement('canvas')
   canvas.className = 'fx-canvas'
