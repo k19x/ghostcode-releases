@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <header class="nav">
@@ -173,7 +173,39 @@
       </div>
       <div class="actions center">
         <a class="btn" href="https://github.com/k19x/ghostcode-releases/releases" rel="noopener">Ver as versões</a>
+        <a class="btn btn-ghost" href="#terminal">Instalar pelo terminal</a>
       </div>
+    </section>
+
+    <!-- Instalar pelo terminal (site/install.ps1 e site/install.sh) -->
+    <section class="section" id="terminal">
+      <h2>Instalar pelo terminal</h2>
+      <p class="section-lead">Um comando baixa a versão mais recente, confere o sha512 com o da release e instala. Se o arquivo não bater, nada é instalado.</p>
+      <div class="install-grid">
+        <article class="install-card">
+          <h3>Windows <span>PowerShell</span></h3>
+          <div class="code"><code>irm https://k19x.github.io/ghostcode-releases/install.ps1 | iex</code><button data-copy>Copiar</button></div>
+          <p class="fine">Roda o instalador em silêncio e abre o GhostCode no fim. Não mexe na execution policy.</p>
+        </article>
+        <article class="install-card">
+          <h3>Linux <span>x86_64</span></h3>
+          <div class="code"><code>curl -fsSL https://k19x.github.io/ghostcode-releases/install.sh | bash</code><button data-copy>Copiar</button></div>
+          <p class="fine">Com apt (Debian, Ubuntu, Mint, Kali) instala o <code>.deb</code>; nas outras distribuições, o AppImage em <code>~/.local/bin/ghostcode</code> com atalho no menu.</p>
+        </article>
+      </div>
+      <details class="read-first">
+        <summary>Prefere baixar e ler o script antes de rodar?</summary>
+        <div class="read-first-body">
+          <p><b>Windows</b>: baixe, leia e rode.</p>
+          <div class="code"><code>irm https://k19x.github.io/ghostcode-releases/install.ps1 -OutFile install.ps1</code><button data-copy>Copiar</button></div>
+          <div class="code"><code>notepad install.ps1</code><button data-copy>Copiar</button></div>
+          <div class="code"><code>Get-Content .\install.ps1 -Raw | iex</code><button data-copy>Copiar</button></div>
+          <p><b>Linux</b>: baixe, leia e rode.</p>
+          <div class="code"><code>curl -fsSL -o install.sh https://k19x.github.io/ghostcode-releases/install.sh</code><button data-copy>Copiar</button></div>
+          <div class="code"><code>less install.sh</code><button data-copy>Copiar</button></div>
+          <div class="code"><code>bash install.sh</code><button data-copy>Copiar</button></div>
+        </div>
+      </details>
     </section>
 
     <!-- Perguntas -->
