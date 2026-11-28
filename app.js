@@ -85,7 +85,7 @@
   // prints do app em abas
   const SHOTS = [
     ['chat', 'Conversa', 'O agente acha o bug, edita o arquivo, roda os testes e mostra o diff no painel de código.'],
-    ['modelos', 'Modelos', 'Busca, modo Auto, modelos agrupados por API e etiquetas de grátis, visão e contexto.'],
+    ['modelos', 'Modelos', 'Busca, modo Auto, modelos agrupados por API e etiquetas de free, visão e contexto.'],
     ['apis', 'APIs', 'Várias APIs salvas, failover e o teste de saúde de cada modelo.'],
     ['dividido', 'Chat dividido', 'Duas conversas lado a lado, cada uma com o próprio agente, histórico e modelo.'],
     ['mascotes', 'Mascotes', 'Oito fantasmas em pixel art: cada um muda o nome, a cor e o ícone do app.'],
