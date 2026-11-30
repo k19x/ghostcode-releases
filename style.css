@@ -139,6 +139,10 @@ h1 { font-size: clamp(40px, 6vw, 68px); }
 .card { background: var(--bg2); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; transition: border-color .2s, transform .2s; }
 .card:hover { border-color: var(--ac); transform: translateY(-3px); }
 .card p { color: var(--muted); margin: 10px 0 0; font-size: 15.5px; }
+.news .card { display: flex; flex-direction: column; }
+.soon { align-self: flex-start; font: 700 11.5px var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ac);
+  background: var(--ac-soft); border: 1px solid color-mix(in srgb, var(--ac) 40%, transparent); padding: 4px 10px; border-radius: 999px;
+  margin-bottom: 14px; transition: color .4s, background .4s; }
 .icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--ac-soft); color: var(--ac); font-size: 20px; margin-bottom: 16px; transition: color .4s, background .4s; }
 
 .mascots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 44px; }

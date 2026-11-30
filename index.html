@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <header class="nav">
@@ -23,6 +23,7 @@
       <span>Ghost<b>Code</b></span>
     </a>
     <nav class="nav-links" aria-label="Seções" data-i18n-attr="aria-label:sections">
+      <a href="#novidades" data-i18n="navNews">Vem aí</a>
       <a href="#funcoes" data-i18n="navFeatures">Funções</a>
       <a href="#mascotes" data-i18n="navMascots">Mascotes</a>
       <a href="#celular" data-i18n="navPhone">Celular</a>
@@ -77,6 +78,47 @@
         <li>Claude</li><li>OpenAI</li><li>Gemini</li><li>OpenRouter</li><li>DeepSeek</li><li>Mistral</li><li>Grok</li>
         <li>NVIDIA NIM</li><li>Qwen</li><li>Ollama</li><li>LM Studio</li><li>llama.cpp</li><li>vLLM</li><li>Claude Code (CLI)</li>
       </ul>
+    </section>
+
+    <!-- Vem aí: o que já está pronto e chega na próxima versão (ainda não dá para baixar) -->
+    <section class="section" id="novidades">
+      <h2 data-i18n="newsTitle">Vem aí</h2>
+      <p class="section-lead" data-i18n="newsLead">Já pronto e em teste: chega na próxima versão do GhostCode e do app Android.</p>
+      <div class="grid news">
+        <article class="card">
+          <span class="soon" data-i18n="soon">Em breve</span>
+          <h3 data-i18n="n1Title">Rede entre celulares</h3>
+          <p data-i18n="n1Text">Converse com os outros celulares pareados com o mesmo PC e mande fotos, vídeos e arquivos de até 25 MB, ou cole a imagem copiada. Fotos e vídeos abrem dentro do app, com zoom. O PC só repassa: nada fica guardado nele.</p>
+        </article>
+        <article class="card">
+          <span class="soon" data-i18n="soon">Em breve</span>
+          <h3 data-i18n="n2Title">O Root no comando do celular</h3>
+          <p data-i18n="n2Text">Com o mascote Root, o app ganha o terminal do Android (com ou sem root), e o Root abre apps, toca, digita e lê a tela pela acessibilidade. Cada ação pede o seu Aprovar, até pela notificação.</p>
+        </article>
+        <article class="card">
+          <span class="soon" data-i18n="soon">Em breve</span>
+          <h3 data-i18n="n3Title">Do PC para o celular</h3>
+          <p data-i18n="n3Text">No chat do PC, o <code>@</code> lista o celular pareado e manda comandos para ele, e as conversas do Modo Assistente do celular entram no histórico do PC.</p>
+        </article>
+        <article class="card">
+          <span class="soon" data-i18n="soon">Em breve</span>
+          <h3 data-i18n="n4Title">GhostCode no terminal</h3>
+          <p data-i18n="n4Text">A TUI ganha cinco temas de layout, os oito mascotes em pixel art e os mesmos modos do app: normal, edições, auto e livre.</p>
+        </article>
+        <article class="card">
+          <span class="soon" data-i18n="soon">Em breve</span>
+          <h3 data-i18n="n5Title">Modos também no celular</h3>
+          <p data-i18n="n5Text">Normal, Edições, Auto e Livre no app Android, com os mesmos nomes do PC, valendo para o agente do PC, o Terminal e o que o Root faz no celular.</p>
+        </article>
+        <article class="card">
+          <span class="soon" data-i18n="soon">Em breve</span>
+          <h3 data-i18n="n6Title">Mais espaço para conversar</h3>
+          <p data-i18n="n6Text">No app, a barra de abas recolhe num botão, os diálogos seguem o visual do app e o mascote fica parado no repouso, gastando menos bateria.</p>
+        </article>
+      </div>
+      <div class="actions center">
+        <a class="btn btn-ghost" href="https://github.com/k19x/ghostcode-releases/releases" rel="noopener" data-i18n="newsReleases">Ver as versões publicadas</a>
+      </div>
     </section>
 
     <!-- Telas -->
@@ -147,11 +189,12 @@
           <li data-i18n="phone4"><b>Modo Assistente:</b> converse direto com a sua API, sem o PC. A chave fica só no celular.</li>
         </ul>
         <p class="fine" data-i18n="phoneFine">Pareamento por QR code. Sem servidor no meio: fala direto com o seu PC.</p>
+        <p class="fine" data-i18n="phonesNote">As telas ao lado são da próxima versão do app (veja <a href="#novidades">Vem aí</a>).</p>
       </div>
       <div class="phones">
-        <img src="img/app-tarefas.jpg" alt="Aba Tarefas do app Android" data-i18n-attr="alt:altTasks" loading="lazy" width="480" height="1007">
-        <img src="img/app-pc.jpg" alt="Modo PC do app Android, com sugestões de pedidos" data-i18n-attr="alt:altPc" loading="lazy" width="480" height="1007">
-        <img src="img/app-assistente.jpg" alt="Modo Assistente do app Android" data-i18n-attr="alt:altAssistant" loading="lazy" width="480" height="1007">
+        <img src="img/app-rede.jpg?v=2" alt="Rede do app Android: mensagem e imagem entregues a outro celular" data-i18n-attr="alt:altRede" loading="lazy" width="480" height="1007">
+        <img src="img/app-assistente.jpg?v=2" alt="Modo Assistente: o Root abriu as Configurações, leu a versão do Android e voltou, em 9 ações no celular" data-i18n-attr="alt:altAssistant" loading="lazy" width="480" height="1007">
+        <img src="img/app-terminal.jpg?v=2" alt="Terminal do celular com o mascote Root: root liberado e acessibilidade ligada" data-i18n-attr="alt:altTerminal" loading="lazy" width="480" height="1007">
       </div>
     </section>
 
@@ -245,7 +288,7 @@
   </footer>
 
   <script src="mascots.js"></script>
-  <script src="i18n.js?v=1"></script>
+  <script src="i18n.js?v=2"></script>
   <script src="app.js?v=4"></script>
   <script src="fx.js?v=5"></script>
 </body>

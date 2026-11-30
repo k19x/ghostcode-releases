@@ -4,6 +4,7 @@
 // resto → EN). Ao trocar, dispara o evento "gc:lang" para o app.js e o fx.js refazerem o texto que eles desenham.
 (() => {
   const EN = {
+    navNews: 'Coming soon',
     navFeatures: 'Features',
     navMascots: 'Mascots',
     navPhone: 'Mobile',
@@ -23,6 +24,23 @@
 
     shotsTitle: 'Built to follow the agent',
     shotsLead: 'Every tool becomes a card with its input, output and time. Edits open the diff in the code panel.',
+
+    newsTitle: 'Coming soon',
+    newsLead: 'Ready and being tested: it ships in the next version of GhostCode and the Android app.',
+    soon: 'Coming soon',
+    n1Title: 'Phone-to-phone chat',
+    n1Text: 'Chat with the other phones paired with the same PC and send photos, videos and files up to 25 MB, or paste a copied image. Photos and videos open inside the app, with zoom. The PC only relays them: nothing is stored on it.',
+    n2Title: 'Root takes the wheel on your phone',
+    n2Text: 'With the Root mascot, the app gets an Android terminal (with or without root), and Root opens apps, taps, types and reads the screen through accessibility. Every action waits for your Approve, even from the notification.',
+    n3Title: 'From your PC to your phone',
+    n3Text: 'In the PC chat, <code>@</code> lists the paired phone and sends commands to it, and the phone’s Assistant mode conversations show up in the PC history.',
+    n4Title: 'GhostCode in the terminal',
+    n4Text: 'The TUI gets five layout themes, the eight mascots in pixel art and the same modes as the app: normal, edits, auto and free.',
+    n5Title: 'Modes on the phone too',
+    n5Text: 'Normal, Edits, Auto and Free in the Android app, named like on the PC, covering the PC agent, the Terminal and what Root does on the phone.',
+    n6Title: 'More room to chat',
+    n6Text: 'In the app, the tab bar folds into a button, dialogs follow the app’s look and the mascot rests still when idle, saving battery.',
+    newsReleases: 'See the published releases',
 
     featuresTitle: 'What it does',
     f1Title: 'Works until it’s done',
@@ -48,6 +66,7 @@
     phone3: '<b>Notifications:</b> your phone tells you when the mascot finishes or asks for approval, even with the app closed.',
     phone4: '<b>Assistant mode:</b> talk straight to your API, without the PC. The key stays only on the phone.',
     phoneFine: 'Pairing by QR code. No server in the middle: it talks straight to your PC.',
+    phonesNote: 'The screens shown here are from the next version of the app (see <a href="#novidades">Coming soon</a>).',
 
     downloadTitle: 'Download and get started',
     downloadLead: 'The installer ships its own Python and dependencies: nothing to install beforehand.',
@@ -83,9 +102,9 @@
     language: 'Language',
     pickMascot: 'Pick a mascot',
     termExample: 'Example of the agent at work',
-    altTasks: 'Tasks tab of the Android app',
-    altPc: 'PC mode of the Android app, with request suggestions',
-    altAssistant: 'Assistant mode of the Android app',
+    altRede: 'Phone chat in the Android app: a message and an image delivered to another phone',
+    altAssistant: 'Assistant mode: Root opened Settings, read the Android version and came back, in 9 actions on the phone',
+    altTerminal: 'Phone terminal with the Root mascot: root granted and accessibility on',
     github: 'Caique Pascoal on GitHub',
     linkedin: 'Caique Pascoal on LinkedIn',
   }
