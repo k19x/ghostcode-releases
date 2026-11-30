@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
   <header class="nav">
@@ -27,6 +27,7 @@
       <a href="#funcoes" data-i18n="navFeatures">Funções</a>
       <a href="#mascotes" data-i18n="navMascots">Mascotes</a>
       <a href="#celular" data-i18n="navPhone">Celular</a>
+      <a href="#tui" data-i18n="navTui">Terminal</a>
       <a href="#perguntas" data-i18n="navFaq">Perguntas</a>
     </nav>
     <div class="lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:language">
@@ -198,6 +199,36 @@
       </div>
     </section>
 
+    <!-- TUI: o agente no terminal (amostras dos temas: site/tui.js, gerado de snapshots/tui pelo build.mjs) -->
+    <section class="section" id="tui">
+      <p class="center-tag"><span class="soon" data-i18n="soon">Em breve</span></p>
+      <h2 data-i18n="tuiTitle">Também no terminal</h2>
+      <p class="section-lead" data-i18n="tuiLead">O mesmo agente numa TUI para o terminal, com o mascote em pixel art e a cor dele em tudo. Escolha o visual com <code>/temas</code> e o mascote com <code>/mascote</code>.</p>
+      <div class="tabs" role="tablist" data-tui-tabs></div>
+      <figure class="terminal tui-window">
+        <div class="term-bar"><i></i><i></i><i></i><span>ghostui — meu-projeto</span></div>
+        <pre class="tui" data-tui aria-label="Amostra da TUI" data-i18n-attr="aria-label:tuiSample"></pre>
+      </figure>
+      <p class="shot-caption" data-tui-caption></p>
+      <div class="grid">
+        <article class="card">
+          <div class="icon">▦</div>
+          <h3 data-i18n="t1Title">Do seu jeito</h3>
+          <p data-i18n="t1Text">Cinco temas (Clássico, Compacto, Mascote vivo, Cartões e Barra de status) e os oito mascotes do app. A escolha fica salva para a próxima vez.</p>
+        </article>
+        <article class="card">
+          <div class="icon">⇆</div>
+          <h3 data-i18n="t2Title">Os modos do app</h3>
+          <p data-i18n="t2Text"><b>Shift+Tab</b> passa por normal, edições, auto e livre. <code>@arquivo</code> anexa, <code>!cmd</code> roda no shell, <b>Alt+V</b> cola uma imagem e <code>/rewind</code> volta atrás.</p>
+        </article>
+        <article class="card">
+          <div class="icon">›_</div>
+          <h3 data-i18n="t3Title">CLI para scripts</h3>
+          <p data-i18n="t3Text"><code>-p "tarefa"</code> roda uma tarefa e sai, bom para scripts e CI. <code>--doctor</code> confere shell, conexão, chave e contexto, e <code>-c</code> retoma a última sessão.</p>
+        </article>
+      </div>
+    </section>
+
     <!-- Download -->
     <section class="section" id="download">
       <h2 data-i18n="downloadTitle">Baixe e comece</h2>
@@ -288,8 +319,9 @@
   </footer>
 
   <script src="mascots.js"></script>
-  <script src="i18n.js?v=2"></script>
-  <script src="app.js?v=4"></script>
+  <script src="i18n.js?v=3"></script>
+  <script src="tui.js?v=1"></script>
+  <script src="app.js?v=5"></script>
   <script src="fx.js?v=5"></script>
 </body>
 </html>

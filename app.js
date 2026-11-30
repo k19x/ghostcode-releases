@@ -135,6 +135,53 @@
   })
   showShot(0)
 
+  // TUI: as amostras dos 5 temas (tui.js), em abas, com a cor do mascote escolhido
+  const TUI_THEMES = {
+    classico: ['Clássico', 'Banner grande e cada ferramenta com ⎿, como você já conhece.', 'Classic', 'Big banner and each tool with ⎿, the way you already know it.'],
+    compacto: ['Compacto', 'Banner de uma linha, e leituras seguidas viram uma linha só.', 'Compact', 'One-line banner, and consecutive reads collapse into a single line.'],
+    mascote: ['Mascote vivo', 'O mascote anima no lugar do spinner, pula no fim e treme no erro.', 'Live mascot', 'The mascot animates instead of the spinner, hops at the end and shakes on errors.'],
+    cartoes: ['Cartões', 'Cada etapa num bloco com faixa colorida, horário e duração.', 'Cards', 'Each step in a block with a colored stripe, time and duration.'],
+    status: ['Barra de status', 'Mascote, modo, modelo, contexto e branch do git sempre à vista.', 'Status bar', 'Mascot, mode, model, context and git branch always in view.'],
+  }
+  const tuiData = window.GC_TUI || []
+  const tuiPre = $('[data-tui]')
+  const tuiTabs = $('[data-tui-tabs]')
+  const tuiCap = $('[data-tui-caption]')
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  function tuiLine(l) {
+    let cls = ''
+    if (l.trimStart().startsWith('&gt; ') || l.trimStart().startsWith('> ')) cls = 'you'
+    else if (/^ {2}(⏵⏵|auto ·|root )/.test(l)) cls = 'dim'
+    const h = esc(l)
+      .replace(/[▄▀█▗▆▖▘▝▐▌▙▟▛▜]+/g, m => `<span class="px">${m}</span>`)
+      .replace(/^(\s*)(⏺|┃)/, '$1<span class="bul">$2</span>')
+      .replace(/[╭╮╰╯─│]+/g, m => `<span class="box">${m}</span>`)
+      .replace(/⎿/g, '<span class="dim">⎿</span>')
+    return cls ? `<span class="${cls}">${h}</span>` : h
+  }
+  let tuiCur = 0
+  function showTui(i) {
+    tuiCur = i
+    const t = tuiData[i]
+    if (!t || !tuiPre) return
+    tuiPre.innerHTML = t.lines.map(tuiLine).join('\n')
+    tuiPre.scrollTop = 0
+    const info = TUI_THEMES[t.id] || []
+    tuiCap.textContent = T(info[1] || '', info[3] || '')
+    $$('button', tuiTabs).forEach((b, j) => b.setAttribute('aria-selected', String(i === j)))
+  }
+  if (tuiTabs) {
+    tuiData.forEach((t, i) => {
+      const info = TUI_THEMES[t.id] || [t.id, '', t.id, '']
+      const b = document.createElement('button')
+      b.setAttribute('role', 'tab')
+      b.textContent = T(info[0], info[2])
+      b.onclick = () => showTui(i)
+      tuiTabs.appendChild(b)
+    })
+    showTui(0)
+  }
+
   // download por sistema + copiar comando
   $$('[data-os-tab]').forEach(tab => {
     tab.onclick = () => {
@@ -180,6 +227,10 @@
     })
     $$('button', shotTabs).forEach((b, i) => { b.textContent = T(SHOTS[i][1], SHOTS[i][3]) })
     showShot(shot)
+    if (tuiTabs) {
+      $$('button', tuiTabs).forEach((b, i) => { const t = TUI_THEMES[tuiData[i].id]; if (t) b.textContent = T(t[0], t[2]) })
+      showTui(tuiCur)
+    }
     if (shown >= 0) render(shown)
   })
   if (still) render(LINES.length)

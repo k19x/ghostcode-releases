@@ -140,6 +140,15 @@ h1 { font-size: clamp(40px, 6vw, 68px); }
 .card:hover { border-color: var(--ac); transform: translateY(-3px); }
 .card p { color: var(--muted); margin: 10px 0 0; font-size: 15.5px; }
 .news .card { display: flex; flex-direction: column; }
+.center-tag { text-align: center; margin: 0 0 10px; }
+.center-tag .soon { margin: 0; }
+.tui-window { margin: 0; }
+.tui { margin: 0; padding: 18px 20px; min-height: 420px; max-height: 560px; overflow: auto; font: 13px/1.15 'Cascadia Mono', 'Cascadia Code', Consolas, 'DejaVu Sans Mono', Menlo, monospace; color: var(--muted);
+  white-space: pre; background: #08080a; }
+.tui .px, .tui .bul { color: var(--ac); }
+.tui .box { color: color-mix(in srgb, var(--ac) 55%, var(--faint)); }
+.tui .you { color: var(--text); font-weight: 700; }
+.tui .dim { color: var(--faint); }
 .soon { align-self: flex-start; font: 700 11.5px var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ac);
   background: var(--ac-soft); border: 1px solid color-mix(in srgb, var(--ac) 40%, transparent); padding: 4px 10px; border-radius: 999px;
   margin-bottom: 14px; transition: color .4s, background .4s; }
@@ -214,6 +223,7 @@ h1 { font-size: clamp(40px, 6vw, 68px); }
   .nav .lang { margin-left: auto; }
 }
 @media (max-width: 560px) {
+  .tui { font-size: 11px; min-height: 320px; }
   .nav { gap: 10px; }
   .nav .btn-small { padding: 8px 12px; }
   .grid { grid-template-columns: 1fr; }

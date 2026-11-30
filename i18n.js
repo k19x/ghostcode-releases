@@ -8,6 +8,7 @@
     navFeatures: 'Features',
     navMascots: 'Mascots',
     navPhone: 'Mobile',
+    navTui: 'Terminal',
     navFaq: 'FAQ',
     download: 'Download',
 
@@ -68,6 +69,15 @@
     phoneFine: 'Pairing by QR code. No server in the middle: it talks straight to your PC.',
     phonesNote: 'The screens shown here are from the next version of the app (see <a href="#novidades">Coming soon</a>).',
 
+    tuiTitle: 'In the terminal too',
+    tuiLead: 'The same agent in a terminal TUI, with the mascot in pixel art and its color everywhere. Pick the look with <code>/temas</code> and the mascot with <code>/mascote</code> (the TUI is in Portuguese for now).',
+    t1Title: 'Your way',
+    t1Text: 'Five themes (Classic, Compact, Live mascot, Cards and Status bar) and the app’s eight mascots. Your choice is saved for next time.',
+    t2Title: 'The app’s modes',
+    t2Text: '<b>Shift+Tab</b> cycles through normal, edits, auto and free. <code>@file</code> attaches, <code>!cmd</code> runs in the shell, <b>Alt+V</b> pastes an image and <code>/rewind</code> goes back.',
+    t3Title: 'CLI for scripts',
+    t3Text: '<code>-p "task"</code> runs one task and exits, great for scripts and CI. <code>--doctor</code> checks the shell, connection, key and context, and <code>-c</code> resumes the last session.',
+
     downloadTitle: 'Download and get started',
     downloadLead: 'The installer ships its own Python and dependencies: nothing to install beforehand.',
     winSteps: `
@@ -102,6 +112,7 @@
     language: 'Language',
     pickMascot: 'Pick a mascot',
     termExample: 'Example of the agent at work',
+    tuiSample: 'TUI sample',
     altRede: 'Phone chat in the Android app: a message and an image delivered to another phone',
     altAssistant: 'Assistant mode: Root opened Settings, read the Android version and came back, in 9 actions on the phone',
     altTerminal: 'Phone terminal with the Root mascot: root granted and accessibility on',
