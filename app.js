@@ -11,12 +11,12 @@
   const HINT_EN = {
     ghost: 'The classic ghost, with the prompt in its eyes',
     shell: 'Lives in the terminal: its face is a blinking prompt',
-    root: 'Has permission for everything and makes sure you know it',
     debug: 'Won’t put the magnifying glass down until it finds the bug',
     cache: 'Remembers everything and smiles on a hit',
     daemon: 'Runs in the background and never sleeps',
     null: 'Barely here: spends the day napping',
     segfault: 'Hit a null pointer and came back to haunt you',
+    su: 'Switches users: the mask of whoever becomes someone else, and the root key',
   }
   const hintOf = m => T(m.hint, HINT_EN[m.id] || m.hint)
 
@@ -38,7 +38,8 @@
         `<polyline points="24,26.5 28,30.5 24,34.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` +
         `<line x1="32" y1="35" x2="39.5" y2="35" stroke="#fff" stroke-width="3" stroke-linecap="round"><animate attributeName="opacity" values="1;1;0;0" dur="1s" repeatCount="indefinite"/></line></svg>`
     }
-    const fill = { '#': m.colors.body, w: '#ffffff', k: '#141417', a: m.colors.a || m.colors.body }
+    const fill = { '#': m.colors.body, w: '#ffffff', k: '#141417', a: m.colors.a || m.colors.body,
+      b: m.colors.b || m.colors.a || m.colors.body }
     let rects = ''
     m.grid.forEach((row, y) => {
       let x = 0
@@ -110,8 +111,8 @@
       'Split chat', 'Two conversations side by side, each with its own agent, history and model.'],
     ['mascotes', 'Mascotes', 'Oito fantasmas em pixel art: cada um muda o nome, a cor e o ícone do app.',
       'Mascots', 'Eight pixel-art ghosts: each one changes the app’s name, color and icon.'],
-    ['chat-claro', 'Tema claro', 'Tema claro, escuro ou do sistema. Aqui com o mascote Root.',
-      'Light theme', 'Light, dark or system theme. Here with the Root mascot.'],
+    ['chat-claro', 'Tema claro', 'Tema claro, escuro ou do sistema. Aqui com o mascote Shell.',
+      'Light theme', 'Light, dark or system theme. Here with the Shell mascot.'],
   ]
   const shotTabs = $('[data-shots]')
   const shotImg = $('[data-shot]')
