@@ -6,7 +6,7 @@
   <title>GhostCode — o agente de código que trabalha até terminar</title>
   <meta name="description" content="Agente de engenharia de software para Windows e Linux: lê, edita e roda o seu projeto, mostra cada passo e funciona com modelos locais ou na nuvem. Com app Android.">
   <meta property="og:title" content="GhostCode">
-  <meta property="og:description" content="O agente de código que trabalha até terminar. Modelos locais ou na nuvem, oito mascotes e app no celular.">
+  <meta property="og:description" content="O agente de código que trabalha até terminar. Modelos locais ou na nuvem, nove mascotes e app no celular.">
   <meta property="og:image" content="img/chat.png">
   <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="img/favicon-512.png" type="image/png" sizes="512x512">
@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <header class="nav">
@@ -23,7 +23,7 @@
       <span>Ghost<b>Code</b></span>
     </a>
     <nav class="nav-links" aria-label="Seções" data-i18n-attr="aria-label:sections">
-      <a href="#novidades" data-i18n="navNews">Vem aí</a>
+      <a href="#novidades" data-i18n="navNews">Novidades</a>
       <a href="#funcoes" data-i18n="navFeatures">Funções</a>
       <a href="#mascotes" data-i18n="navMascots">Mascotes</a>
       <a href="#celular" data-i18n="navPhone">Celular</a>
@@ -81,10 +81,48 @@
       </ul>
     </section>
 
-    <!-- Vem aí: o que já está pronto e chega na próxima versão (ainda não dá para baixar) -->
+    <!-- Novidades: o que já saiu no GhostCode Desktop (dá para baixar) e, embaixo, o que vem no app Android -->
     <section class="section" id="novidades">
-      <h2 data-i18n="newsTitle">Vem aí</h2>
-      <p class="section-lead" data-i18n="newsLead">Já pronto e em teste: chega na versão 2.0 do GhostCode e do app Android, o Ghost Bot.</p>
+      <h2 data-i18n="newsTitle">Novidades da 2.13</h2>
+      <p class="section-lead" data-i18n="newsLead">Já disponível no GhostCode Desktop para Windows e Linux. Quem tem o app instalado recebe a atualização sozinho.</p>
+      <div class="grid news">
+        <article class="card">
+          <span class="soon new" data-i18n="isNew">Novo</span>
+          <h3 data-i18n="u1Title">A resposta sai enquanto o modelo escreve</h3>
+          <p data-i18n="u1Text">O texto aparece em tempo real, pedaço por pedaço. Modelos que pensam antes de responder mostram o raciocínio num bloco à parte, que se recolhe quando a resposta começa.</p>
+        </article>
+        <article class="card">
+          <span class="soon new" data-i18n="isNew">Novo</span>
+          <h3 data-i18n="u2Title">Fórmulas e tabelas</h3>
+          <p data-i18n="u2Text">Fórmulas em LaTeX nas respostas, com KaTeX, e tabelas com cantos arredondados, cabeçalho destacado e números alinhados à direita.</p>
+        </article>
+        <article class="card">
+          <span class="soon new" data-i18n="isNew">Novo</span>
+          <h3 data-i18n="u3Title">Uma tela para começar</h3>
+          <p data-i18n="u3Text">"O que fazemos hoje?" mostra o projeto aberto (linguagem, branch, arquivos alterados), as pastas recentes e sugestões para começar.</p>
+        </article>
+        <article class="card">
+          <span class="soon new" data-i18n="isNew">Novo</span>
+          <h3 data-i18n="u4Title">Barra lateral nova</h3>
+          <p data-i18n="u4Text">Conversas agrupadas por dia, com a prévia da última resposta e filtros. O seletor de modelo fica no rodapé, junto do celular conectado e do servidor.</p>
+        </article>
+        <article class="card">
+          <span class="soon new" data-i18n="isNew">Novo</span>
+          <h3 data-i18n="u5Title">Notas dos modelos</h3>
+          <p data-i18n="u5Text">Dê de 1 a 5 estrelas a cada resposta. A média aparece no seletor ("★ 4,5 (12)"), e um ranking mostra quais modelos respondem melhor.</p>
+        </article>
+        <article class="card">
+          <span class="soon new" data-i18n="isNew">Novo</span>
+          <h3 data-i18n="u6Title">Configurações com busca</h3>
+          <p data-i18n="u6Text">Uma janela com seções e busca. Cada API mostra se está no ar e quantos modelos tem, com o botão Testar conexão.</p>
+        </article>
+      </div>
+      <div class="actions center">
+        <a class="btn btn-ghost" href="https://github.com/k19x/ghostcode-releases/releases" rel="noopener" data-i18n="newsReleases">Ver as notas de cada versão</a>
+      </div>
+
+      <h3 class="sub-title" id="em-breve" data-i18n="soonTitle">Em breve no Ghost Bot, o app Android</h3>
+      <p class="section-lead" data-i18n="soonLead">Já pronto e em teste: chega na próxima versão do app de celular.</p>
       <div class="grid news">
         <article class="card">
           <span class="soon" data-i18n="soon">Em breve</span>
@@ -113,12 +151,9 @@
         </article>
         <article class="card">
           <span class="soon" data-i18n="soon">Em breve</span>
-          <h3 data-i18n="n6Title">Mascote novo, e um segredo</h3>
-          <p data-i18n="n6Text">Chega o Su, com a máscara de quem troca de usuário e a chave preta. E um dos mascotes de antes agora só aparece para quem descobrir a fusão certa.</p>
+          <h3 data-i18n="n6Title">O mascote no meio da barra</h3>
+          <p data-i18n="n6Text">Um visual novo, com a barra de baixo arredondada e a Conversa no meio. O mascote fica ali, aceso, e mostra o que está fazendo: pensando ou pedindo a sua aprovação.</p>
         </article>
-      </div>
-      <div class="actions center">
-        <a class="btn btn-ghost" href="https://github.com/k19x/ghostcode-releases/releases" rel="noopener" data-i18n="newsReleases">Ver as versões publicadas</a>
       </div>
     </section>
 
@@ -129,7 +164,7 @@
       <div class="tabs" role="tablist" data-shots></div>
       <figure class="window">
         <div class="window-bar"><i></i><i></i><i></i></div>
-        <img data-shot src="img/chat.png" alt="" width="1600" height="1000">
+        <img data-shot src="img/chat.png?v=4" alt="" width="1920" height="1032">
       </figure>
       <p class="shot-caption" data-shot-caption></p>
     </section>
@@ -173,10 +208,10 @@
 
     <!-- Mascotes -->
     <section class="section" id="mascotes">
-      <h2 data-i18n="mascotsTitle">Oito fantasmas, um para cada jeito</h2>
+      <h2 data-i18n="mascotsTitle">Nove fantasmas, um para cada jeito</h2>
       <p class="section-lead" data-i18n="mascotsLead">Cada mascote muda o nome, a cor e o ícone do app, e reage ao agente: trabalha, comemora, treme no erro. Clique para experimentar a cor.</p>
       <div class="mascots" data-mascots></div>
-      <p class="mascots-secret" data-i18n="mascotsSecret">E não são só oito: alguns mascotes secretos se desbloqueiam quando você cumpre tarefas escondidas nos apps. Quais são, e como achar, fica por sua conta.</p>
+      <p class="mascots-secret" data-i18n="mascotsSecret">E não são só nove: alguns mascotes secretos se desbloqueiam quando você cumpre tarefas escondidas nos apps. Quais são, e como achar, fica por sua conta.</p>
     </section>
 
     <!-- Celular -->
@@ -193,12 +228,12 @@
           <li data-i18n="phone6"><b>O celular no comando:</b> o mascote roda comandos no terminal do Android e mexe na tela pela acessibilidade, sempre com o seu Aprovar.</li>
         </ul>
         <p class="fine" data-i18n="phoneFine">Pareamento por QR code. Sem servidor no meio: fala direto com o seu PC.</p>
-        <p class="fine" data-i18n="phonesNote">As telas ao lado são da próxima versão do app (veja <a href="#novidades">Vem aí</a>).</p>
+        <p class="fine" data-i18n="phonesNote">As telas ao lado são do visual novo do app, com o mascote no meio da barra, que chega na próxima versão (veja <a href="#em-breve">Em breve</a>).</p>
       </div>
       <div class="phones">
-        <img src="img/app-rede.jpg?v=3" alt="Chat do app Android: grupo com arquivo, mensagem de voz e mensagem entregue a todos" data-i18n-attr="alt:altRede" loading="lazy" width="480" height="1007">
-        <img src="img/app-assistente.jpg?v=3" alt="Modo Assistente com o Ghost, que conversa pela API e pede ao Shell quando precisa rodar um comando" data-i18n-attr="alt:altAssistant" loading="lazy" width="480" height="1007">
-        <img src="img/app-terminal.jpg?v=3" alt="Shell interativo do celular com o mascote Shell, com abas sh e Termux e teclas extras" data-i18n-attr="alt:altTerminal" loading="lazy" width="480" height="1007">
+        <img src="img/app-tarefas.jpg?v=4" alt="Tarefas do Shell no app Android: os testes da manhã rodam no PC de segunda a sexta às 8h" data-i18n-attr="alt:altTasks" loading="lazy" width="480" height="953">
+        <img src="img/app-assistente.jpg?v=4" alt="Modo Assistente com o Shell no app Android: o mascote no topo, sugestões de Termux e scripts e o mascote no meio da barra de baixo" data-i18n-attr="alt:altAssistant" loading="lazy" width="480" height="953">
+        <img src="img/app-terminal.jpg?v=4" alt="Terminal do celular com o mascote Shell: abas sh e Termux, comandos uname e ls e teclas extras" data-i18n-attr="alt:altTerminal" loading="lazy" width="480" height="953">
       </div>
     </section>
 
@@ -217,7 +252,7 @@
         <article class="card">
           <div class="icon">▦</div>
           <h3 data-i18n="t1Title">Do seu jeito</h3>
-          <p data-i18n="t1Text">Cinco temas (Clássico, Compacto, Mascote vivo, Cartões e Barra de status) e os oito mascotes do app. A escolha fica salva para a próxima vez.</p>
+          <p data-i18n="t1Text">Cinco temas (Clássico, Compacto, Mascote vivo, Cartões e Barra de status) e os nove mascotes do app. A escolha fica salva para a próxima vez.</p>
         </article>
         <article class="card">
           <div class="icon">⇆</div>
@@ -321,10 +356,10 @@
     <p class="fine">© 2026 GhostCode</p>
   </footer>
 
-  <script src="mascots.js?v=2"></script>
-  <script src="i18n.js?v=4"></script>
+  <script src="mascots.js?v=3"></script>
+  <script src="i18n.js?v=6"></script>
   <script src="tui.js?v=2"></script>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=8"></script>
   <script src="fx.js?v=5"></script>
 </body>
 </html>

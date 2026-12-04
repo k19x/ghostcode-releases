@@ -4,7 +4,7 @@
 // resto → EN). Ao trocar, dispara o evento "gc:lang" para o app.js e o fx.js refazerem o texto que eles desenham.
 (() => {
   const EN = {
-    navNews: 'Coming soon',
+    navNews: 'What’s new',
     navFeatures: 'Features',
     navMascots: 'Mascots',
     navPhone: 'Mobile',
@@ -26,8 +26,24 @@
     shotsTitle: 'Built to follow the agent',
     shotsLead: 'Every tool becomes a card with its input, output and time. Edits open the diff in the code panel.',
 
-    newsTitle: 'Coming soon',
-    newsLead: 'Ready and being tested: it ships in version 2.0 of GhostCode and of Ghost Bot, the Android app.',
+    newsTitle: 'What’s new in 2.13',
+    newsLead: 'Available now in GhostCode Desktop for Windows and Linux. If you already have the app, it updates itself.',
+    isNew: 'New',
+    u1Title: 'Answers appear as the model writes',
+    u1Text: 'Text shows up in real time, piece by piece. Models that think before answering show their reasoning in a separate block that folds away when the answer starts.',
+    u2Title: 'Formulas and tables',
+    u2Text: 'LaTeX formulas in answers, rendered with KaTeX, and tables with rounded corners, a highlighted header and right-aligned numbers.',
+    u3Title: 'A screen to get started',
+    u3Text: '“What are we doing today?” shows the open project (language, branch, changed files), your recent folders and suggestions to get started.',
+    u4Title: 'A new sidebar',
+    u4Text: 'Conversations grouped by day, with a preview of the last answer and filters. The model picker sits at the bottom, next to the connected phone and the server.',
+    u5Title: 'Model ratings',
+    u5Text: 'Give each answer 1 to 5 stars. The average shows up in the picker (“★ 4.5 (12)”), and a ranking shows which models answer best.',
+    u6Title: 'Settings with search',
+    u6Text: 'One window with sections and search. Each API shows whether it’s up and how many models it has, with a Test connection button.',
+    newsReleases: 'See the notes for each version',
+    soonTitle: 'Coming soon to Ghost Bot, the Android app',
+    soonLead: 'Ready and being tested: it ships in the next version of the phone app.',
     soon: 'Coming soon',
     n1Title: 'A chat app for your phones',
     n1Text: 'Voice messages by holding the mic (played one after another), walkie-talkie, reactions, reply, forward, pin, disappearing messages, ✓✓ read receipts and “typing…”. All end-to-end encrypted, even when it goes through the PC.',
@@ -39,9 +55,8 @@
     n4Text: 'In Assistant mode, each mascot has a specialty and shortcuts to get started. Shell runs the commands and drives the screen, and the others ask it. It asks with buttons, waits for you and comes back to the app at the end.',
     n5Title: 'Talk instead of typing',
     n5Text: 'Dictation in chats, live mode to talk by voice without touching the screen, and the Assistant with a local model (Ollama, LM Studio, llama.cpp, vLLM) on your PC.',
-    n6Title: 'A new mascot, and a secret',
-    n6Text: 'Meet Su, with the mask of whoever switches users and the black key. And one of the old mascots now only shows up for whoever finds the right fusion.',
-    newsReleases: 'See the published releases',
+    n6Title: 'The mascot in the middle of the bar',
+    n6Text: 'A new look, with a rounded bottom bar and the Chat in the middle. The mascot sits there, lit up, and shows what it’s doing: thinking or asking for your approval.',
 
     featuresTitle: 'What it does',
     f1Title: 'Works until it’s done',
@@ -57,9 +72,9 @@
     f6Title: 'You’re in control',
     f6Text: 'Permission modes: ask first, edit on its own, or let the auto mode rules allow what’s safe and block what’s dangerous.',
 
-    mascotsTitle: 'Eight ghosts, one for every style',
+    mascotsTitle: 'Nine ghosts, one for every style',
     mascotsLead: 'Each mascot changes the app’s name, color and icon, and reacts to the agent: it works, celebrates, shakes on errors. Click one to try its color.',
-    mascotsSecret: 'And there are more than eight: a few secret mascots unlock when you complete hidden tasks in the apps. Which ones, and how to find them, is up to you.',
+    mascotsSecret: 'And there are more than nine: a few secret mascots unlock when you complete hidden tasks in the apps. Which ones, and how to find them, is up to you.',
 
     phoneTitle: 'And on your phone too',
     phoneLead: 'Ghost Bot, the Android app, talks to the GhostCode on your PC over your home network, with the mascot reacting to every step.',
@@ -70,12 +85,12 @@
     phone5: '<b>Network:</b> chat with the other phones, one-on-one or in groups, with photos, videos and files.',
     phone6: '<b>Your phone, hands-free:</b> the mascot runs commands in the Android terminal and drives the screen through accessibility, always with your Approve.',
     phoneFine: 'Pairing by QR code. No server in the middle: it talks straight to your PC.',
-    phonesNote: 'The screens shown here are from the next version of the app (see <a href="#novidades">Coming soon</a>).',
+    phonesNote: 'The screens shown here are the app’s new look, with the mascot in the middle of the bar, coming in the next version (see <a href="#em-breve">Coming soon</a>).',
 
     tuiTitle: 'In the terminal too',
     tuiLead: 'The same agent in a terminal TUI, with the mascot in pixel art and its color everywhere. Pick the look with <code>/temas</code> and the mascot with <code>/mascote</code> (the TUI is in Portuguese for now).',
     t1Title: 'Your way',
-    t1Text: 'Five themes (Classic, Compact, Live mascot, Cards and Status bar) and the app’s eight mascots. Your choice is saved for next time.',
+    t1Text: 'Five themes (Classic, Compact, Live mascot, Cards and Status bar) and the app’s nine mascots. Your choice is saved for next time.',
     t2Title: 'The app’s modes',
     t2Text: '<b>Shift+Tab</b> cycles through normal, edits, auto and free. <code>@file</code> attaches, <code>!cmd</code> runs in the shell, <b>Alt+V</b> pastes an image and <code>/rewind</code> goes back.',
     t3Title: 'CLI for scripts',
@@ -116,16 +131,16 @@
     pickMascot: 'Pick a mascot',
     termExample: 'Example of the agent at work',
     tuiSample: 'TUI sample',
-    altRede: 'Chat in the Android app: a group with a file, a voice message and a message delivered to everyone',
-    altAssistant: 'Assistant mode with Ghost, which talks through the API and asks Shell when it needs to run a command',
-    altTerminal: 'Interactive phone shell with the Shell mascot, with sh and Termux tabs and extra keys',
+    altTasks: 'Shell tasks in the Android app: the morning tests run on the PC Monday to Friday at 8 a.m.',
+    altAssistant: 'Assistant mode with Shell in the Android app: the mascot on top, Termux and script suggestions and the mascot in the middle of the bottom bar',
+    altTerminal: 'Phone terminal with the Shell mascot: sh and Termux tabs, uname and ls commands and extra keys',
     github: 'Caique Pascoal on GitHub',
     linkedin: 'Caique Pascoal on LinkedIn',
   }
   const META_EN = {
     title: 'GhostCode — the coding agent that works until it’s done',
     desc: 'Software engineering agent for Windows and Linux: it reads, edits and runs your project, shows every step and works with local or cloud models. With an Android app.',
-    og: 'The coding agent that works until it’s done. Local or cloud models, eight mascots and a phone app.',
+    og: 'The coding agent that works until it’s done. Local or cloud models, nine mascots and a phone app.',
   }
 
   const KEY = 'gc_site_lang'

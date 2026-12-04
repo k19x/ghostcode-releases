@@ -2,7 +2,6 @@
 // escolhido, roda a demonstração do agente no "terminal" e cuida das abas.
 (() => {
   const MASCOTS = window.GC_MASCOTS || []
-  const GHOST = 'M16 30a16 16 0 0 1 32 0V51q-2.67-3.5-5.33 0t-5.33 0t-5.34 0t-5.33 0t-5.33 0t-5.34 0Z'
   const $ = (s, el = document) => el.querySelector(s)
   const $$ = (s, el = document) => [...el.querySelectorAll(s)]
   // idioma (i18n.js): o texto que este arquivo desenha vem nas duas línguas e é refeito no evento "gc:lang"
@@ -16,7 +15,8 @@
     daemon: 'Runs in the background and never sleeps',
     null: 'Barely here: spends the day napping',
     segfault: 'Hit a null pointer and came back to haunt you',
-    su: 'Switches users: the mask of whoever becomes someone else, and the root key',
+    su: 'Switches users: knows root, the bootloader and who is allowed to do what',
+    magisk: 'The opera mask that hides root: nobody notices the phone has changed',
   }
   const hintOf = m => T(m.hint, HINT_EN[m.id] || m.hint)
 
@@ -31,15 +31,13 @@
   }
   const lum = hex => { const lin = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4 }; const [r, g, b] = rgb(hex); return .2126 * lin(r) + .7152 * lin(g) + .0722 * lin(b) }
 
-  /** SVG do mascote: o Ghost é o logo vetorial; os outros, a grade 16×16 (pixels seguidos viram um retângulo só) */
+  /** SVG do mascote: a grade 16×16 (pixels seguidos viram um retângulo só). O Ghost não tem grade no mascots.ts (no
+   *  desktop ele é o logo vetorial); aqui ele usa a do Shell na cor dele, como no celular (mobile/src/ghostPixel.ts). */
+  const SHELL_GRID = (MASCOTS.find(x => x.id === 'shell') || { grid: [] }).grid
   function svgFor(m) {
-    if (!m.grid.length) {
-      return `<svg viewBox="12 12 40 42" xmlns="http://www.w3.org/2000/svg"><path d="${GHOST}" fill="${m.colors.body}"/>` +
-        `<polyline points="24,26.5 28,30.5 24,34.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` +
-        `<line x1="32" y1="35" x2="39.5" y2="35" stroke="#fff" stroke-width="3" stroke-linecap="round"><animate attributeName="opacity" values="1;1;0;0" dur="1s" repeatCount="indefinite"/></line></svg>`
-    }
-    const fill = { '#': m.colors.body, w: '#ffffff', k: '#141417', a: m.colors.a || m.colors.body,
-      b: m.colors.b || m.colors.a || m.colors.body }
+    if (!m.grid.length) m = { ...m, grid: SHELL_GRID }
+    const a = m.colors.a || m.colors.body, b = m.colors.b || a, c = m.colors.c || b
+    const fill = { '#': m.colors.body, w: '#ffffff', k: '#141417', a, b, c, d: m.colors.d || c }
     let rects = ''
     m.grid.forEach((row, y) => {
       let x = 0
@@ -103,16 +101,16 @@
   const SHOTS = [
     ['chat', 'Conversa', 'O agente acha o bug, edita o arquivo, roda os testes e mostra o diff no painel de código.',
       'Chat', 'The agent finds the bug, edits the file, runs the tests and shows the diff in the code panel.'],
-    ['modelos', 'Modelos', 'Busca, modo Auto, modelos agrupados por API e etiquetas de free, visão e contexto.',
-      'Models', 'Search, Auto mode, models grouped by API and tags for free, vision and context.'],
-    ['apis', 'APIs', 'Várias APIs salvas, failover e o teste de saúde de cada modelo.',
-      'APIs', 'Several saved APIs, failover and a health check for each model.'],
+    ['modelos', 'Modelos', 'O seletor no fim da barra lateral: busca, modelos agrupados por API, etiquetas de free e contexto e a nota de cada modelo.',
+      'Models', 'The picker at the bottom of the sidebar: search, models grouped by API, free and context tags and each model’s rating.'],
+    ['apis', 'APIs', 'Várias APIs salvas: cada uma mostra se está no ar e quantos modelos tem, com o botão Testar conexão.',
+      'APIs', 'Several saved APIs: each one shows whether it’s up and how many models it has, with a Test connection button.'],
     ['dividido', 'Chat dividido', 'Duas conversas lado a lado, cada uma com o próprio agente, histórico e modelo.',
       'Split chat', 'Two conversations side by side, each with its own agent, history and model.'],
-    ['mascotes', 'Mascotes', 'Oito fantasmas em pixel art: cada um muda o nome, a cor e o ícone do app.',
-      'Mascots', 'Eight pixel-art ghosts: each one changes the app’s name, color and icon.'],
-    ['chat-claro', 'Tema claro', 'Tema claro, escuro ou do sistema. Aqui com o mascote Shell.',
-      'Light theme', 'Light, dark or system theme. Here with the Shell mascot.'],
+    ['mascotes', 'Mascotes', 'Nove fantasmas em pixel art: cada um muda o nome, a cor e o ícone do app.',
+      'Mascots', 'Nine pixel-art ghosts: each one changes the app’s name, color and icon.'],
+    ['chat-claro', 'Tema claro', 'Tema claro, escuro ou do sistema. Aqui com o mascote Magisk, o raciocínio recolhido e uma fórmula em LaTeX.',
+      'Light theme', 'Light, dark or system theme. Here with the Magisk mascot, the reasoning folded away and a LaTeX formula.'],
   ]
   const shotTabs = $('[data-shots]')
   const shotImg = $('[data-shot]')
@@ -122,7 +120,7 @@
     shot = i
     const [file, , capPt, , capEn] = SHOTS[i]
     const cap = T(capPt, capEn)
-    shotImg.src = `img/${file}.png`
+    shotImg.src = `img/${file}.png?v=4`
     shotImg.alt = cap
     shotCap.textContent = cap
     $$('button', shotTabs).forEach((b, j) => b.setAttribute('aria-selected', String(i === j)))
