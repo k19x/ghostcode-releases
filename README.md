@@ -95,20 +95,20 @@ curl -fsSL https://k19x.github.io/ghostcode-releases/install.sh | bash
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/modelos.png" alt="Seletor de modelos com busca, Auto e etiquetas de grátis, visão e contexto"></td>
-    <td width="50%"><img src="docs/screenshots/apis.png" alt="Configurações de APIs com o modo Auto e o teste de saúde dos modelos"></td>
+    <td width="50%"><img src="docs/screenshots/modelos.png" alt="Seletor de modelos no fim da barra lateral, com busca, etiquetas de grátis e contexto e a nota média de cada modelo"></td>
+    <td width="50%"><img src="docs/screenshots/apis.png" alt="Configurações, seção Modelos e APIs, com três APIs no ar e o formulário da NVIDIA"></td>
   </tr>
   <tr>
-    <td><sub><b>Seletor de modelos.</b> Busca, modo Auto, modelos agrupados por API e etiquetas de grátis, visão e tamanho do contexto.</sub></td>
-    <td><sub><b>Várias APIs.</b> Custo no Auto por API, failover, modo Auto e o teste de saúde de cada modelo.</sub></td>
+    <td><sub><b>Seletor de modelos.</b> No fim da barra lateral, com busca, modelos agrupados por API, etiquetas de grátis e contexto e a nota média de cada modelo.</sub></td>
+    <td><sub><b>Várias APIs.</b> Cada uma mostra se está no ar e quantos modelos tem, com o custo no Auto e o botão Testar conexão.</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/mascotes.png" alt="Configurações gerais com o tema e os mascotes"></td>
-    <td><img src="docs/screenshots/chat-claro.png" alt="O app no tema claro com o mascote Root"></td>
+    <td><img src="docs/screenshots/mascotes.png" alt="Configurações, seção Aparência, com o tema, o tamanho do texto e os nove mascotes"></td>
+    <td><img src="docs/screenshots/chat-claro.png" alt="O app no tema claro com o mascote Magisk, uma fórmula em LaTeX e uma tabela"></td>
   </tr>
   <tr>
-    <td><sub><b>Mascotes.</b> Fantasmas em pixel art. Cada um muda o nome, a cor de destaque e o ícone do app.</sub></td>
-    <td><sub><b>Tema claro, escuro ou do sistema.</b> Aqui com o mascote Root.</sub></td>
+    <td><sub><b>Aparência.</b> Tema, tamanho do texto e os mascotes em pixel art. Cada um muda o nome, a cor de destaque e o ícone do app.</sub></td>
+    <td><sub><b>Tema claro, escuro ou do sistema.</b> Aqui com o mascote Magisk, o raciocínio do modelo recolhido e uma fórmula em LaTeX.</sub></td>
   </tr>
   <tr>
     <td colspan="2"><img src="docs/screenshots/dividido.png" alt="Duas conversas lado a lado, cada uma com o próprio agente"></td>
