@@ -15,10 +15,11 @@
   O <b>GhostCode Desktop</b> é um agente de engenharia de software com interface própria. Ele lê, edita e
   executa código no seu projeto, mostra cada passo enquanto trabalha e funciona com <b>modelos locais</b>
   (llama.cpp, Ollama, LM Studio, vLLM) tão bem quanto com <b>APIs na nuvem</b>. O modo <b>Auto</b> escolhe
-  sozinho um modelo grátis que esteja respondendo.
+  sozinho um modelo grátis que esteja respondendo, e o agente também controla o seu <b>celular Android</b> pareado.
 </p>
 
 <p align="center">
+  <a href="#novidades">Novidades</a> ·
   <a href="#download">Download</a> ·
   <a href="#telas">Telas</a> ·
   <a href="#funcionalidades">Funcionalidades</a> ·
@@ -34,9 +35,47 @@
   <br><sub>O agente acha o bug, edita o arquivo, roda os testes e mostra o diff no painel de código.</sub>
 </p>
 
+## Novidades
+
+### 2.13.0
+
+- **A resposta aparece enquanto o modelo escreve.** O texto sai em tempo real, pedaço por pedaço, em vez de
+  surgir inteiro no fim de cada passo.
+- **Raciocínio visível.** Modelos que pensam antes de responder (Qwen, Nemotron…) mostram o raciocínio num bloco
+  **Raciocínio** acima da resposta: aberto enquanto o modelo pensa, recolhido quando a resposta começa.
+- **Fórmulas LaTeX** nas respostas, com KaTeX (`$$…$$`, `\[…\]`, `$…$` e `\(…\)`). Valores como "R$ 10" e código
+  continuam texto.
+- **Tabelas novas:** do tamanho do conteúdo, com cantos arredondados, cabeçalho destacado e alinhamento por coluna.
+- **Seletor de modelo no fim da barra lateral**, acima de "Servidor". Com a barra recolhida, ele volta ao topo.
+- Fundo do chat limpo, sem o fantasma animado.
+
+### 2.1.0: interface nova
+
+- **Tela inicial do chat** com "O que fazemos hoje?", o cartão do projeto (linguagem, branch do Git, arquivos
+  alterados), os botões **Abrir projeto** e **Trocar ▾** (pastas recentes) e sugestões para começar.
+- **Barra lateral nova:** conversas agrupadas por dia, com a prévia da última resposta, filtros
+  **Todas / PC / Celular / Tarefas**, e os celulares conectados e o estado do servidor no rodapé.
+- **Configurações em janela própria**, com busca e as seções **Modelos e APIs, Modo Auto, Agente, Aparência,
+  Celular, Notas e Sistema**.
+- **Notas dos modelos:** dê de 1 a 5 estrelas (e um comentário) a cada resposta. A média aparece no seletor
+  ("★ 4,5 (12)") e um ranking fica em **Configurações → Notas**.
+
+As notas completas de cada versão ficam na página de [Releases](https://github.com/k19x/ghostcode-releases/releases).
+
 ## Download
 
-Baixe o instalador na página de [**Releases**](https://github.com/k19x/ghostcode-releases/releases).
+Baixe o instalador na página de [**Releases**](https://github.com/k19x/ghostcode-releases/releases) ou instale com
+uma linha:
+
+```powershell
+# Windows (PowerShell)
+irm https://k19x.github.io/ghostcode-releases/install.ps1 | iex
+```
+
+```bash
+# Linux (.deb ou AppImage, conforme a distribuição; confere o sha512 do arquivo)
+curl -fsSL https://k19x.github.io/ghostcode-releases/install.sh | bash
+```
 
 | Sistema | Arquivo | Como instalar |
 |---|---|---|
@@ -48,6 +87,8 @@ Baixe o instalador na página de [**Releases**](https://github.com/k19x/ghostcod
   nada antes.
 - **Windows SmartScreen.** O instalador ainda não é assinado digitalmente, então o Windows pode avisar na
   primeira execução. Clique em **Mais informações → Executar assim mesmo**.
+- **Inicia com o Windows,** escondido na bandeja. Para mudar, use **Configurações → Sistema → Iniciar com o
+  Windows**; ali também se escolhe o que o **×** da janela faz (esconder na bandeja ou sair).
 - **Depois de instalado,** o app se atualiza sozinho (veja [Atualizações](#atualizações)).
 
 ## Telas
@@ -62,11 +103,11 @@ Baixe o instalador na página de [**Releases**](https://github.com/k19x/ghostcod
     <td><sub><b>Várias APIs.</b> Custo no Auto por API, failover, modo Auto e o teste de saúde de cada modelo.</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/mascotes.png" alt="Configurações gerais com o tema e os oito mascotes"></td>
+    <td><img src="docs/screenshots/mascotes.png" alt="Configurações gerais com o tema e os mascotes"></td>
     <td><img src="docs/screenshots/chat-claro.png" alt="O app no tema claro com o mascote Root"></td>
   </tr>
   <tr>
-    <td><sub><b>Mascotes.</b> Oito fantasmas em pixel art. Cada um muda o nome, a cor de destaque e o ícone do app.</sub></td>
+    <td><sub><b>Mascotes.</b> Fantasmas em pixel art. Cada um muda o nome, a cor de destaque e o ícone do app.</sub></td>
     <td><sub><b>Tema claro, escuro ou do sistema.</b> Aqui com o mascote Root.</sub></td>
   </tr>
   <tr>
@@ -82,19 +123,27 @@ Baixe o instalador na página de [**Releases**](https://github.com/k19x/ghostcod
 ### Agente
 
 - **Trabalha até terminar.** Lê, cria e edita arquivos, roda comandos (também em segundo plano), busca na web e
-  mantém uma lista de tarefas, num loop que só para quando a tarefa acaba.
+  mantém uma lista de tarefas, num loop que só para quando a tarefa acaba. O **Parar** interrompe também o
+  comando em andamento.
 - **Mostra cada passo.** Cada ferramenta vira um card com a entrada, a saída e o tempo. Edições abrem o diff no
-  painel de código.
+  painel de código, e a resposta aparece enquanto o modelo escreve, com o raciocínio à parte.
 - **Subagentes em paralelo.** A ferramenta `Task` delega partes da tarefa, inclusive para outro modelo salvo,
   com escrita isolada por arquivo. Um painel acompanha cada subagente ao vivo.
-- **`@` no chat** chama uma API salva ou um papel definido em `agents/*.md`, e também menciona arquivos do projeto.
+- **`@` no chat** chama uma API salva ou um papel definido em `agents/*.md`, menciona arquivos do projeto e manda
+  pedidos ao celular pareado (`@aparelho`).
 - **Contexto sob controle.** Poda resultados antigos a 60% da janela e compacta a conversa a 80%, sem
   interromper. O medidor no rodapé mostra quanto da janela está em uso.
 - **Voltar atrás.** `/rewind` (ou Esc Esc) volta a conversa e os arquivos para antes de um turno.
 
 ### Interface
 
-- **Abas e chat dividido.** Várias conversas ao mesmo tempo, cada uma com agente, modelo e modo próprios.
+- **Tela inicial** com o projeto aberto (linguagem, branch, arquivos alterados), pastas recentes e sugestões
+  para começar.
+- **Abas e chat dividido.** Várias conversas ao mesmo tempo, cada uma com agente, modelo e modo próprios. O menu
+  **⋯** da aba exporta a conversa, divide a tela ou fecha a aba.
+- **Barra lateral** com as conversas por dia, prévia da última resposta, busca, filtros **Todas / PC / Celular /
+  Tarefas**, o explorador de arquivos, o painel do Git e o seletor de modelo no rodapé.
+- **Respostas ricas:** Markdown, tabelas, fórmulas LaTeX, diagramas Mermaid e blocos de código.
 - **Painel de código** com editor Monaco, diff, visualização de Markdown, HTML, SVG, imagens e diagramas
   Mermaid, e o botão ▶ para rodar o arquivo numa sandbox Docker.
 - **Terminal integrado** (embaixo ou ao lado do chat) e **`!comando`** no chat para rodar algo direto no shell
@@ -102,39 +151,58 @@ Baixe o instalador na página de [**Releases**](https://github.com/k19x/ghostcod
 - **Navegador integrado** que o próprio agente controla: navegar, clicar, digitar, ler a página, ver o console
   e a rede e tirar prints.
 - **Fila de mensagens.** O que você escreve com o agente trabalhando entra na fila; **Ctrl+Enter** manda no
-  meio do turno.
+  meio do turno. O chip na caixa de mensagem mostra o modo de permissão em uso.
 - **Anexos.** Arraste, cole ou escolha arquivos e imagens. Quando o modelo não lê imagens, outra API salva
   descreve a imagem para ele.
-- **Sessões** salvas na barra lateral, com busca, além do explorador de arquivos e do painel do Git.
-- **Corretor ortográfico** em português, com sugestões no clique direito.
+- **Corretor ortográfico** em português, com sugestões no clique direito, e tamanho do texto do chat ajustável
+  (12 a 16 px).
 
 ### Modelos e APIs
 
-- **Várias APIs salvas**, cada uma com chave, modelo e custo. Troque pelo seletor do topo, que tem busca e
-  separa os modelos por provedor.
+- **Várias APIs salvas**, cada uma com chave, modelo e custo. O seletor tem busca, separa os modelos por provedor
+  e mostra nomes legíveis ("Claude Sonnet 4.6", "(grátis)").
+- **Saúde de cada API.** Em **Configurações → Modelos e APIs**, cada uma mostra se está no ar e com quantos
+  modelos, tem o botão **Testar conexão** e avisa quando o nome e a URL são de provedores diferentes. A chave
+  salva aparece só com o final.
 - **Modo Auto.** Escolhe sozinho o modelo grátis mais capaz que está respondendo (NVIDIA, os `:free` do
   OpenRouter e, por último, os servidores locais) e troca para o próximo se ele falhar, travar ou atingir o
-  limite de uso. Também dá para montar a sua própria lista.
+  limite de uso. **Testar todos** confere a lista de uma vez, e dá para montar a sua própria.
 - **Subagentes num modelo leve.** No Auto, as tarefas paralelas usam um modelo grátis rápido e a conversa
   fica com o mais capaz.
 - **Failover.** Se a API em uso cair, o pedido continua na próxima que responder, e o chat avisa.
+- **Notas dos modelos.** Estrelas e comentários em cada resposta, média no seletor e ranking em
+  **Configurações → Notas**, para ver quais modelos respondem melhor.
 - **Erros claros.** "OpenRouter: o provedor Nvidia está fora do ar ou sobrecarregado (HTTP 502)" no lugar do
-  JSON cru da resposta.
+  JSON cru da resposta. Modelos de lote (batch) aparecem com o aviso **lote · lento**.
+
+### Celular Android
+
+- **Pareamento por QR**, com o app Android Ghost Bot. O código só aparece com **Mostrar código** e some depois
+  de 2 minutos. Em **Configurações → Celular**, você renomeia e remove aparelhos e vê o último sinal de cada um.
+- **O agente controla o celular:** roda comandos (com root, se o aparelho tiver), lê a tela, toca e digita, abre
+  apps e links, e usa lanterna, volume, notificações e voz.
+- **`@aparelho` no chat:** `$` roda um comando no shell do celular, `#` roda como root e um pedido em texto vai
+  ao agente. O ícone do celular conectado fica no topo.
+- **Tarefas agendadas** criadas no celular rodam no PC por horário, por intervalo ou manualmente, e avisam só se
+  der problema. Elas aparecem na barra lateral com o selo "tarefa", junto das conversas do Assistente do celular.
+- Passo a passo de **Wake-on-LAN** e **Tailscale** para alcançar o PC de fora de casa.
 
 ### Permissões e segurança
 
 - **Modos de permissão:** normal (pergunta antes de editar ou executar), aceitar edições, **auto** (regras
-  fixas mais um avaliador), plano (só investiga e propõe) e livre (para ambientes isolados).
+  fixas mais um avaliador), plano (só investiga e propõe) e livre (para ambientes isolados). Dá para escolher o
+  modo com que cada conversa começa e tocar um som quando o agente pede permissão.
 - **Regras `allow/ask/deny`**, hooks antes e depois de cada ferramenta e checkpoints para desfazer edições.
 - **Sandbox Docker** opcional para rodar código sem tocar no seu sistema.
-- **Servidor local protegido.** O backend só aceita o app e a extensão pareada, com token, e o app instalado
-  roda com Content Security Policy.
+- **Servidor local protegido.** O backend só aceita o app, a extensão e os celulares pareados, com token. O
+  acesso pela rede vem desligado, e o app instalado roda com Content Security Policy.
 
 ### Personalização e integrações
 
-- **Mascotes animados.** Oito fantasmas em pixel art que se mexem do seu jeito e **reagem** quando o agente
-  conclui, erra ou pede permissão. Cada um muda o nome do app ("RootCode", "ShellCode"…), a cor de destaque e o
-  ícone na barra de tarefas.
+- **Mascotes animados.** Nove fantasmas em pixel art (Ghost, Shell, Debug, Cache, Daemon, Null, Segfault, Su e
+  Magisk) e alguns secretos para descobrir. Eles se mexem do seu jeito e **reagem** quando o agente conclui, erra
+  ou pede permissão. Cada um muda o nome do app ("ShellCode", "DebugCode"…), a cor de destaque, o tom da barra
+  lateral e o ícone na barra de tarefas, e os avisos do chat aparecem como fala do mascote.
 - **Tema** escuro, claro ou do sistema.
 - **MCP:** usa servidores MCP externos (inclusive o Playwright) e também funciona como servidor MCP para outros
   agentes.
@@ -156,14 +224,18 @@ Baixe o instalador na página de [**Releases**](https://github.com/k19x/ghostcod
 | `TodoWrite` | Mantém a lista de tarefas que aparece embaixo do chat | — |
 | `Task` | Delega uma subtarefa a um subagente, que pode usar outro modelo | conforme o uso |
 | `Browser*` | Controla o navegador integrado: navegar, clicar, digitar, ler, console, rede e prints | conforme o modo |
+| `AndroidShell` | Roda um comando no celular pareado, também como root | ✅ no celular |
+| `AndroidScreen` | Lê os elementos da tela do celular ou tira um print | conforme o modo do celular |
+| `AndroidInput` | Toca, desliza, digita e aperta botões (voltar, início…) no celular | conforme o modo do celular |
+| `AndroidDevice` | Lista e abre apps, abre links, lanterna, volume, vibração, notificação, voz e bateria | conforme o modo do celular |
 | `SemanticSearch` | Acha código pelo significado (opcional, com ChromaDB) | — |
 | `Skill` | Carrega as instruções de uma skill instalada | — |
 | `mcp__*` | Ferramentas dos servidores MCP configurados | ✅ |
 
 ## Modelos e provedores
 
-Qualquer API compatível com OpenAI funciona. Os provedores abaixo já vêm prontos em **Configurações → APIs →
-Nova API**, com a URL e o link para criar a chave:
+Qualquer API compatível com OpenAI funciona. Os provedores abaixo já vêm prontos em **Configurações → Modelos e
+APIs → Nova API**, com a URL e o link para criar a chave:
 
 | | | |
 |---|---|---|
@@ -177,8 +249,9 @@ contexto do próprio servidor e funciona com modelos pequenos, inclusive os que 
 ## Atualizações
 
 O app instalado procura versões novas sozinho, baixa em segundo plano e avisa quando uma está pronta. Ela é
-instalada na hora, pelo botão **Reiniciar e atualizar**, ou ao sair pelo **Sair** da bandeja. Para procurar manualmente, use **Configurações → Geral →
-Procurar agora**. As novidades de cada versão ficam na página de [Releases](https://github.com/k19x/ghostcode-releases/releases).
+instalada na hora, pelo botão **Reiniciar e atualizar**, ou ao sair pelo **Sair** da bandeja. Para procurar
+manualmente, use **Configurações → Sistema → Procurar agora**. As novidades de cada versão ficam na página de
+[Releases](https://github.com/k19x/ghostcode-releases/releases).
 
 ## Privacidade
 
