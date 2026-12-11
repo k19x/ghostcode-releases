@@ -124,6 +124,14 @@ curl -fsSL https://k19x.github.io/ghostcode-releases/install.sh | bash
     <td><sub><b>Tema claro, escuro ou do sistema.</b> Aqui com o mascote Magisk, o raciocínio do modelo recolhido e uma fórmula em LaTeX.</sub></td>
   </tr>
   <tr>
+    <td><img src="docs/screenshots/identidade.png" alt="Configurações, seção Identidade e Memória, com o SOUL.md visualizado"></td>
+    <td><img src="docs/screenshots/memoria.png" alt="Configurações, seção Identidade e Memória, com as lembranças do MEMORY.md por seção"></td>
+  </tr>
+  <tr>
+    <td><sub><b>Personalidade (SOUL.md).</b> Quem o agente é e como trabalha, com editor e visualização. As regras do app continuam valendo acima dele.</sub></td>
+    <td><sub><b>Memória (MEMORY.md).</b> O que o agente lembra entre as conversas, por seção, com busca, edição e as chaves de usar e guardar sozinho.</sub></td>
+  </tr>
+  <tr>
     <td colspan="2"><img src="docs/screenshots/dividido.png" alt="Duas conversas lado a lado, cada uma com o próprio agente"></td>
   </tr>
   <tr>
