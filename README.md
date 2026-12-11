@@ -16,6 +16,7 @@
   executa código no seu projeto, mostra cada passo enquanto trabalha e funciona com <b>modelos locais</b>
   (llama.cpp, Ollama, LM Studio, vLLM) tão bem quanto com <b>APIs na nuvem</b>. O modo <b>Auto</b> escolhe
   sozinho um modelo grátis que esteja respondendo, e o agente também controla o seu <b>celular Android</b> pareado.
+  Ele tem nome, personalidade e <b>memória entre conversas</b>, as mesmas no app e no celular.
 </p>
 
 <p align="center">
@@ -37,6 +38,29 @@
 
 ## Novidades
 
+### 3.12.0
+
+- **Memória entre conversas (MEMORY.md).** O agente guarda o que vale lembrar (preferências, contexto técnico,
+  projetos, decisões, lições) em `~/.ghostcode/MEMORY.md`, pela ferramenta `Memory`. Acréscimos simples entram
+  sozinhos; corrigir, apagar, algo que contradiz o que já existe e dado sensível pedem a sua aprovação. Senhas,
+  chaves, tokens e cartões são recusados, aprovados ou não.
+- **Personalidade (SOUL.md).** Um arquivo diz quem o agente é e como trabalha: identidade, estilo, princípios e
+  limites. Vem com um modelo em português e pode ser editado à mão. Nada escrito nele passa por cima das regras e
+  das permissões do app.
+- **Configurações → Identidade e Memória.** Edite o SOUL com visualização e veja as lembranças por seção, com
+  busca, edição, exportar e apagar tudo. O que muda numa janela aparece nas outras e no celular.
+- **O agente se apresenta e ganha um nome.** Na primeira vez, ele diz o que sabe fazer e pergunta como quer
+  chamá-lo. Para trocar, use **Configurações → Agente**.
+- **GhostChat no PC.** O botão **Chat** no cabeçalho conversa com os celulares que usam o GhostChat, cifrado de
+  ponta a ponta, com aviso do Windows e contador de não lidas. O PC também repassa as mensagens entre celulares
+  longe um do outro.
+- **Conexão com o celular cifrada de ponta a ponta** (X25519 + XSalsa20-Poly1305), com a chave do PC no QR. Se o
+  IP do PC muda, o celular o reencontra sozinho na rede de casa.
+- **O agente conversa com os mascotes dos celulares** (`MascotChat`) e tira **print da tela do PC**
+  (`DesktopScreenshot`), com todos os monitores.
+- Prints e imagens maiores no chat, com zoom, e modelos pequenos que escrevem a ferramenta como texto (JSON) agora
+  têm a ferramenta executada de verdade.
+
 ### 2.13.0
 
 - **A resposta aparece enquanto o modelo escreve.** O texto sai em tempo real, pedaço por pedaço, em vez de
@@ -48,17 +72,6 @@
 - **Tabelas novas:** do tamanho do conteúdo, com cantos arredondados, cabeçalho destacado e alinhamento por coluna.
 - **Seletor de modelo no fim da barra lateral**, acima de "Servidor". Com a barra recolhida, ele volta ao topo.
 - Fundo do chat limpo, sem o fantasma animado.
-
-### 2.1.0: interface nova
-
-- **Tela inicial do chat** com "O que fazemos hoje?", o cartão do projeto (linguagem, branch do Git, arquivos
-  alterados), os botões **Abrir projeto** e **Trocar ▾** (pastas recentes) e sugestões para começar.
-- **Barra lateral nova:** conversas agrupadas por dia, com a prévia da última resposta, filtros
-  **Todas / PC / Celular / Tarefas**, e os celulares conectados e o estado do servidor no rodapé.
-- **Configurações em janela própria**, com busca e as seções **Modelos e APIs, Modo Auto, Agente, Aparência,
-  Celular, Notas e Sistema**.
-- **Notas dos modelos:** dê de 1 a 5 estrelas (e um comentário) a cada resposta. A média aparece no seletor
-  ("★ 4,5 (12)") e um ranking fica em **Configurações → Notas**.
 
 As notas completas de cada versão ficam na página de [Releases](https://github.com/k19x/ghostcode-releases/releases).
 
@@ -134,6 +147,9 @@ curl -fsSL https://k19x.github.io/ghostcode-releases/install.sh | bash
 - **Contexto sob controle.** Poda resultados antigos a 60% da janela e compacta a conversa a 80%, sem
   interromper. O medidor no rodapé mostra quanto da janela está em uso.
 - **Voltar atrás.** `/rewind` (ou Esc Esc) volta a conversa e os arquivos para antes de um turno.
+- **Nome, personalidade e memória.** O agente tem um nome que você escolhe, segue o `SOUL.md` e lembra entre
+  conversas pelo `MEMORY.md`. A memória entra no prompt como dado, não como ordem, e só o essencial vai sempre;
+  o resto entra quando tem a ver com o pedido.
 
 ### Interface
 
@@ -185,6 +201,12 @@ curl -fsSL https://k19x.github.io/ghostcode-releases/install.sh | bash
   ao agente. O ícone do celular conectado fica no topo.
 - **Tarefas agendadas** criadas no celular rodam no PC por horário, por intervalo ou manualmente, e avisam só se
   der problema. Elas aparecem na barra lateral com o selo "tarefa", junto das conversas do Assistente do celular.
+- **Conexão cifrada de ponta a ponta.** A chave do PC vai no QR, e um aparelho que se passe pelo PC não recebe
+  o código de acesso. Se o IP do PC mudar, o celular o acha de novo na rede de casa.
+- **Mascotes que conversam.** O agente do PC fala com o mascote de cada celular (`MascotChat`), e os mascotes
+  falam entre si. Comando pedido por outro aparelho sempre espera a aprovação de quem está com o celular.
+- **GhostChat no PC:** o botão **Chat** no cabeçalho conversa com o app GhostChat dos celulares, cifrado de ponta a
+  ponta. As conversas e as chaves ficam só no PC.
 - Passo a passo de **Wake-on-LAN** e **Tailscale** para alcançar o PC de fora de casa.
 
 ### Permissões e segurança
@@ -228,6 +250,9 @@ curl -fsSL https://k19x.github.io/ghostcode-releases/install.sh | bash
 | `AndroidScreen` | Lê os elementos da tela do celular ou tira um print | conforme o modo do celular |
 | `AndroidInput` | Toca, desliza, digita e aperta botões (voltar, início…) no celular | conforme o modo do celular |
 | `AndroidDevice` | Lista e abre apps, abre links, lanterna, volume, vibração, notificação, voz e bateria | conforme o modo do celular |
+| `DesktopScreenshot` | Tira print da tela do PC, com todos os monitores | ✅ |
+| `Memory` | Guarda, busca, corrige e apaga lembranças no `MEMORY.md` | só para mudar, apagar ou dado sensível |
+| `MascotChat` | Conversa com o mascote dos celulares pareados e espera as respostas | no celular, se virar comando |
 | `SemanticSearch` | Acha código pelo significado (opcional, com ChromaDB) | — |
 | `Skill` | Carrega as instruções de uma skill instalada | — |
 | `mcp__*` | Ferramentas dos servidores MCP configurados | ✅ |
@@ -257,6 +282,9 @@ manualmente, use **Configurações → Sistema → Procurar agora**. As novidade
 
 - As chaves de API ficam só no seu computador (`~/.ghostcode/`) e vão apenas para o provedor de cada uma.
 - Com um modelo local, nada sai da sua máquina.
+- A memória e a personalidade do agente (`MEMORY.md` e `SOUL.md`) ficam no seu PC. Um segredo colado à mão no
+  `MEMORY.md` não vai ao modelo nem ao celular.
+- A conexão entre o PC e o celular é cifrada de ponta a ponta.
 - O app não coleta telemetria.
 
 ---
