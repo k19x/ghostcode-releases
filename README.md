@@ -103,6 +103,8 @@ curl -fsSL https://k19x.github.io/ghostcode-releases/install.sh | bash
 - **Inicia com o Windows,** escondido na bandeja. Para mudar, use **Configurações → Sistema → Iniciar com o
   Windows**; ali também se escolhe o que o **×** da janela faz (esconder na bandeja ou sair).
 - **Depois de instalado,** o app se atualiza sozinho (veja [Atualizações](#atualizações)).
+- **No celular:** o app Android **Ghost Bot** fica em [**ghostbot-releases**](https://github.com/k19x/ghostbot-releases).
+  Baixe o APK lá e pareie com o PC em **Configurações → Celular → Mostrar código**.
 
 ## Telas
 
@@ -201,7 +203,7 @@ curl -fsSL https://k19x.github.io/ghostcode-releases/install.sh | bash
 
 ### Celular Android
 
-- **Pareamento por QR**, com o app Android Ghost Bot. O código só aparece com **Mostrar código** e some depois
+- **Pareamento por QR**, com o app Android [Ghost Bot](https://github.com/k19x/ghostbot-releases). O código só aparece com **Mostrar código** e some depois
   de 2 minutos. Em **Configurações → Celular**, você renomeia e remove aparelhos e vê o último sinal de cada um.
 - **O agente controla o celular:** roda comandos (com root, se o aparelho tiver), lê a tela, toca e digita, abre
   apps e links, e usa lanterna, volume, notificações e voz.
