@@ -85,6 +85,8 @@
     phone5: '<b>Network:</b> chat with the other phones, one-on-one or in groups, with photos, videos and files.',
     phone6: '<b>Your phone, hands-free:</b> the mascot runs commands in the Android terminal and drives the screen through accessibility, always with your Approve.',
     phoneFine: 'Pairing by QR code. No server in the middle: it talks straight to your PC.',
+    phoneDownload: 'Download Ghost Bot (APK)',
+    phoneRepo: 'See on GitHub',
     phonesNote: 'The screens shown here are the app’s new look, with the mascot in the middle of the bar, coming in the next version (see <a href="#em-breve">Coming soon</a>).',
 
     tuiTitle: 'In the terminal too',
@@ -106,6 +108,7 @@
     copy: 'Copy',
     seeReleases: 'See the releases',
     installTerminal: 'Install from the terminal',
+    downloadPhone: 'On your phone: the Ghost Bot Android app lives at <a href="https://github.com/k19x/ghostbot-releases" rel="noopener">ghostbot-releases</a>.',
 
     terminalLead: 'One command downloads the latest version, checks its sha512 against the release and installs it. If the file doesn’t match, nothing is installed.',
     winFine: 'Runs the installer silently and opens GhostCode at the end. Doesn’t touch the execution policy.',
@@ -118,7 +121,7 @@
     faq1: '<summary>Do I need to pay for a model?</summary><p>No. With Auto mode you don’t even need a paid key: it uses the free models that are responding (NVIDIA, OpenRouter’s <code>:free</code> ones, or a model running on your PC).</p>',
     faq2: '<summary>Does it work offline?</summary><p>It works with local models: llama.cpp, Ollama, LM Studio or vLLM on your computer. In that case, nothing leaves your machine.</p>',
     faq3: '<summary>Can the agent break my project?</summary><p>You choose the permission mode: ask before editing and running commands, allow only edits, or let the rules decide what’s safe. And <code>/rewind</code> takes files and conversation back to before any turn.</p>',
-    faq4: '<summary>Which systems?</summary><p>Windows 10/11 (64-bit) and Linux (.deb for Debian/Ubuntu and AppImage for other distributions). The phone app is for Android.</p>',
+    faq4: '<summary>Which systems?</summary><p>Windows 10/11 (64-bit) and Linux (.deb for Debian/Ubuntu and AppImage for other distributions). The phone app, <a href="https://github.com/k19x/ghostbot-releases" rel="noopener">Ghost Bot</a>, is for Android.</p>',
     faq5: '<summary>Where are my API keys kept?</summary><p>On your computer (and, in Assistant mode, only on the phone, in the Android keystore). GhostCode has no server of its own in the middle.</p>',
 
     footerTagline: 'A coding agent with its own interface, for local and cloud models.',
