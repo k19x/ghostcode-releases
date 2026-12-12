@@ -134,9 +134,9 @@
     pickMascot: 'Pick a mascot',
     termExample: 'Example of the agent at work',
     tuiSample: 'TUI sample',
-    altTasks: 'Shell tasks in the Android app: the morning tests run on the PC Monday to Friday at 8 a.m.',
-    altAssistant: 'Assistant mode with Shell in the Android app: the mascot on top, Termux and script suggestions and the mascot in the middle of the bottom bar',
-    altTerminal: 'Phone terminal with the Shell mascot: sh and Termux tabs, uname and ls commands and extra keys',
+    altBrowser: 'Ghost Bot’s browser open on the 3.12.1 release page, with the Ask button below',
+    altChat: 'Chatting with Ghost without the PC: picking an API, with OpenRouter, Gemini and NVIDIA free, others and a local model, and the mascot in the middle of the bar',
+    altTerminal: 'Phone terminal with the Shell mascot: sh and Termux tabs, the uname command and extra keys',
     github: 'Caique Pascoal on GitHub',
     linkedin: 'Caique Pascoal on LinkedIn',
   }
